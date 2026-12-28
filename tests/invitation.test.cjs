@@ -14,7 +14,7 @@ test("guest names are trimmed, bounded and use fallback for empty guest",()=>{
 test("monogram and display names derive from event configuration",()=>{
  assert.deepEqual(U.displayNames({bride:"Siti Aminah",groom:"Rizky Putra"}),["Siti","Rizky"]);
  assert.equal(U.monogram({bride:"Siti Aminah",groom:"Rizky Putra"}),"S&R");
- assert.equal(U.monogram(event),"A&R");
+ assert.equal(U.monogram(event),"R&F");
 });
 test("calendar timezone, escaping, RFC physical line length and deterministic UID",()=>{
  const calendar=U.calendar({...event,venue:"Gedung, Jakarta; lantai 2\nRuang A",bride:"É".repeat(100)},0);
@@ -48,7 +48,7 @@ test("static photo URLs match configured slots and lazy-load offscreen assets",(
 });
 test("keyboard main target, static visible names, noindex and helper load order",()=>{
  assert.match(html,/<main id="main-content" tabindex="-1">/);
- assert.match(html,/<h1><span id="bride-display">Alana<\/span>/);
+ assert.match(html,/<h1><span id="bride-display">Rachma<\/span>/);
  assert.match(html,/name="robots" content="index,follow,max-image-preview:large"/);
  assert.match(html,/rel="canonical" href="https:\/\/fpradana\.github\.io\/the-vows\//);
  assert.match(html,/property="og:image" content="https:\/\/fpradana\.github\.io\/the-vows\/assets\/photos\/01\.webp"/);
