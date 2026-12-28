@@ -67,15 +67,21 @@ function applyPhotos(){
  }
 }
 applyPhotos();
-photoQuery.addEventListener?.("change",applyPhotos);
+if(photoQuery.addEventListener)photoQuery.addEventListener("change",applyPhotos);else photoQuery.addListener?.(applyPhotos);
 $("vow").textContent=EVENT.vow;
 // Carved borders: a scalloped line that draws itself when seen.
 function scallop(n,rx,ry){let d="";for(let k=0;k<=n;k++){const a=k/n*6.2832,m=(k-.5)/n*6.2832,x=(200+rx*Math.cos(a)).toFixed(1),y=(250+ry*Math.sin(a)).toFixed(1);d+=k?`Q${(200+rx*1.13*Math.cos(m)).toFixed(1)} ${(250+ry*1.11*Math.sin(m)).toFixed(1)} ${x} ${y}`:`M${x} ${y}`}return d}
 for(const el of document.querySelectorAll("[data-draw]")){const m=el.classList.contains("medal");el.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">${[[175,218],[163,205],[156,196]].map((r,i)=>`<path pathLength="1" d="${scallop(m?8+i*8:22,r[0],r[1])}"/>`).join("")}</svg>`)}
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches,live=new Set();
 document.documentElement.classList.add("has-motion");
-const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?(live.add(e.target),e.target.classList.add("seen")):live.delete(e.target)}drift()},{threshold:.15});
-document.querySelectorAll("header,section,footer").forEach(e=>io.observe(e));
+const scenes=[...document.querySelectorAll("header,section,footer")];
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?(live.add(e.target),e.target.classList.add("seen")):live.delete(e.target)}drift()},{threshold:.15});
+ scenes.forEach(e=>io.observe(e));
+}else{
+ // Older browsers still receive the complete invitation; motion is progressive enhancement.
+ scenes.forEach(e=>e.classList.add("seen"));
+}
 function drift(){if(still)return;for(const s of live){const r=s.getBoundingClientRect(),q=(r.top+r.height/2-innerHeight/2)/(innerHeight+r.height);for(const f of s.querySelectorAll(".f"))f.style.translate=`0 ${(q*f.dataset.d*2).toFixed(1)}px`}}
 addEventListener("scroll",()=>requestAnimationFrame(drift),{passive:true});
 $("ics").onclick=()=>{
