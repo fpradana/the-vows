@@ -1424,3 +1424,18 @@ body.returning .hero .title{animation-delay:.35s}
 @media(min-width:900px){.response-card,.gift-card{padding-inline:3rem}}
 [hidden]{display:none!important}
 .rsvp,.gift{background-image:linear-gradient(rgba(16,37,29,.97),rgba(13,30,23,.98)),url(assets/kawung.svg)}
+
+/* Phase 4B — bespoke response card, printed guestbook notes. */
+.response-card{border-radius:180px 180px 22px 22px;padding-top:4.6rem;position:relative}
+.response-card::before{content:"✦ ❧ ✦";position:absolute;top:1.5rem;left:0;right:0;
+ text-align:center;color:#b18a49;letter-spacing:.5em}
+.response-card input:not([type=radio]),.response-card textarea,.wish-form input,.wish-form textarea{
+ background:transparent;border:0;border-bottom:1px solid #b99756;border-radius:0;padding-inline:.2rem}
+.response-card select{background:#fffdf6}
+.response-card input:focus,.response-card textarea:focus,.wish-form input:focus,.wish-form textarea:focus{
+ outline:none;border-bottom:2px solid #702c38;background:#fffdf688}
+.wish-note{box-shadow:0 4px 14px #2a1c1414;border-radius:3px 14px 3px 14px;
+ background:radial-gradient(circle at 20% 16%,#c6a86a12 0 1px,transparent 1.6px),
+  linear-gradient(170deg,#fffdf6,#f8efdb);background-size:17px 17px,auto}
+.rsvp .eyebrow,.gift .eyebrow{color:#e8cf9a}
+@media(min-width:900px){.response-card{max-width:640px}}
