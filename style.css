@@ -163,3 +163,28 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
  [data-draw] path{stroke-dashoffset:0!important}
  .arch,.tall,.strip,.card,.iris,.round,footer .bg{translate:none!important;rotate:none!important;scale:1!important;clip-path:none!important}
 }
+
+
+/* Iteration 07 — keyboard access and fluid tablet composition */
+.skip-link{position:fixed;z-index:1000;top:1rem;left:1rem;transform:translateY(-180%);background:#fffaf0;color:#191818;padding:.8rem 1.1rem;border:2px solid var(--gold);font:600 1rem/1.2 C,Georgia,serif}
+.skip-link:focus{transform:translateY(0);outline:3px solid #fff;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #f1dca6;outline-offset:5px;box-shadow:0 0 0 2px #191818}
+button{min-height:44px}
+@media(min-width:760px) and (max-width:899px){
+ .hero{min-height: min(900px,100svh);place-items:center}
+ .hero .title{padding:7rem 2rem 3rem}
+ .hero h1{font-size:clamp(5rem,15vw,8rem)}
+ .hero .bg{inset:0;width:100%;height:100%;opacity:.38}
+ .hero .title{width:min(90%,680px);background:linear-gradient(transparent,#10251ddd 35%)}
+ .hero .flora{opacity:.9}
+ .lives{padding-inline:clamp(2rem,7vw,5rem)}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "c b" "d e" "f f";grid-auto-rows:minmax(220px,34vw)}
+ .gallery-item:nth-child(1){grid-area:a}.gallery-item:nth-child(2){grid-area:b}.gallery-item:nth-child(3){grid-area:c}
+ .gallery-item:nth-child(4){grid-area:d}.gallery-item:nth-child(5){grid-area:e}.gallery-item:nth-child(6){grid-area:f}
+}
+@media(max-width:759px){
+ .hero .title{padding:7rem 1rem 2.5rem}
+ .hero h1{font-size:clamp(4rem,20vw,7rem)}
+ .title a,.title button{margin:.75rem .35rem 0}
+ .gallery-grid{grid-auto-rows:clamp(150px,47vw,220px)}
+}
