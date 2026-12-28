@@ -358,3 +358,194 @@ a:focus-visible,button:focus-visible{
  .gallery-item::after{inset:6px}
  .gallery-item figcaption{padding:2.2rem .65rem .65rem;font-size:.98rem}
 }
+
+
+/* Iterations 18–21 — premium editorial art direction */
+:root{
+ --ink:#17251f;
+ --paper:#f5f0e7;
+ --ox:#713642;
+ --gold:#c9ad73;
+ --leaf:#243f33;
+ --muted:#75685a;
+ --hairline:rgba(201,173,115,.55);
+}
+body{background:var(--ink);color:var(--paper);letter-spacing:.006em}
+h1,h2,h3{letter-spacing:-.035em}
+h2{line-height:.96}
+section{isolation:isolate}
+.hero{
+ min-height: min(940px,100svh);
+ background-color:#17251f;
+}
+.hero::after{
+ content:"";
+ position:absolute;
+ inset:14px;
+ z-index:6;
+ border:1px solid rgba(201,173,115,.58);
+ pointer-events:none;
+}
+.hero .bg img{object-position:50% 34%}
+.hero .title{
+ padding-bottom:clamp(2.5rem,7vh,5.5rem);
+}
+.title .mono{margin-bottom:1rem}
+.title .date{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:.9rem;
+ margin:.9rem auto;
+ font-size:clamp(1.15rem,2vw,1.55rem);
+}
+.title .date::before,.title .date::after{
+ content:"";
+ width:clamp(22px,4vw,54px);
+ height:1px;
+ background:var(--gold);
+}
+.title>p:not(.date){font-size:1.05rem;letter-spacing:.08em}
+.title .demo-note{letter-spacing:0}
+.title a,.title button{
+ border-radius:2px;
+ letter-spacing:.09em;
+ text-transform:uppercase;
+ font:600 .78rem/1.1 C,Georgia,serif;
+}
+.title a{background:var(--gold);color:#17251f}
+.title button{background:transparent;color:#fffaf0}
+.title a:hover,.title button:hover{background:#f5e6c3;color:#17251f}
+.lives{
+ background-color:var(--paper);
+ background-image:radial-gradient(#c6a86a33 .7px,transparent .9px);
+ background-size:18px 18px;
+}
+.lives>h2{max-width:14ch;margin-inline:auto}
+.lives article{max-width:500px}
+.lives .name{max-width:390px}
+.story{
+ background-color:#1d392e;
+ background-image:linear-gradient(135deg,#1d392e 0%,#244536 48%,#182c24 100%);
+}
+.story>h2{font-size:clamp(3.4rem,11vw,7rem);margin:0 auto 2rem}
+.story>h2::after{
+ content:"";
+ display:block;
+ width:54px;
+ height:1px;
+ background:var(--gold);
+ margin:1.3rem auto 0;
+}
+.story .rain>p,.story .yes>p{
+ font-size:clamp(1.55rem,4vw,2.5rem);
+ max-width:17ch;
+}
+.story .rain .ph,.story .yes .ph{box-shadow:0 25px 60px #07130d66}
+.story .sheet{position:relative}
+.story .sheet::before{
+ content:"CATATAN KECIL";
+ display:block;
+ color:#8b6b3d;
+ font:600 .68rem/1 C,Georgia,serif;
+ letter-spacing:.25em;
+ margin:.25rem auto 1rem;
+}
+.story .sheet>p{color:#4e4037}
+.promise{
+ background:radial-gradient(ellipse at 50% 42%,#85404b 0%,#54232e 42%,#2d1720 100%);
+}
+.promise .carve{
+ width:min(88vw,680px);
+ padding:clamp(2.5rem,7vw,5rem);
+ border:1px solid var(--hairline);
+ outline:1px solid #c9ad7340;
+ outline-offset:9px;
+ background:linear-gradient(145deg,#fffaf00b,#fffaf003);
+}
+.carve h2{font-size:clamp(3rem,9vw,5.5rem)}
+.carve p{max-width:25ch;margin-inline:auto}
+.when{
+ background-color:#eee5d6;
+ background-image:radial-gradient(#b79c6c55 .7px,transparent .9px);
+ background-size:18px 18px;
+ padding-block:clamp(5rem,10vw,9rem);
+}
+.medal{
+ width:min(84vw,590px);
+ aspect-ratio:1;
+ margin:auto;
+ display:grid;
+ place-content:center;
+ border:1px solid var(--gold);
+ outline:1px solid #c6a86a66;
+ outline-offset:10px;
+ border-radius:50%;
+ box-shadow:0 20px 60px #392b1d20,inset 0 0 0 12px #fffaf0,inset 0 0 0 13px #c6a86a66;
+}
+#count{font-size:clamp(4rem,17vw,8rem);letter-spacing:-.06em}
+#count small{font-size:clamp(1rem,2.4vw,1.4rem);letter-spacing:.08em;text-transform:uppercase}
+.day{
+ background:#17251f;
+ background-image:linear-gradient(145deg,#17251f,#223d30);
+ color:#f5f0e7;
+}
+.day .card{
+ width:min(100%,620px);
+ padding:clamp(3.5rem,8vw,5.5rem) clamp(1.5rem,5vw,3.5rem) 3rem;
+ border-radius:2px;
+ border:1px solid var(--gold);
+ outline:1px solid #c6a86a66;
+ outline-offset:8px;
+ background:linear-gradient(145deg,#fffaf0,#eee2cd);
+}
+.card h2{font-size:clamp(3rem,8vw,4.8rem)}
+.card p{max-width:34ch;margin:1.4rem auto}
+.card #programme{font-size:clamp(1.15rem,2.5vw,1.45rem);line-height:1.8}
+.card #venue{font-style:italic;color:#665744}
+.card button{
+ background:#713642;
+ color:#fffaf0;
+ border-color:#713642;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+ font-size:.82rem;
+}
+footer{min-height:76svh;background:#17251f}
+footer>div:last-child{padding-block:7rem 4rem}
+footer p{font:italic clamp(1.5rem,4vw,2.2rem) C,Georgia,serif;margin:1.2rem auto}
+footer a{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+@media(min-width:900px){
+ .hero{min-height: min(980px,100svh)}
+ .hero .title{padding-inline:clamp(3rem,7vw,8rem);text-align:left}
+ .title .mono{margin-left:0}
+ .title .date{justify-content:flex-start}
+ .title>p:not(.date){text-align:left}
+ .hero .title>a,.hero .title>button{margin-left:0;margin-right:.8rem}
+ .hero .title .demo-note{text-align:left}
+ .story .rain,.story .yes{max-width:1180px}
+ .story .rain>p,.story .yes>p{text-align:left}
+ .promise .carve{width:min(58vw,720px)}
+}
+@media(max-width:759px){
+ .hero{min-height: min(880px,100svh);min-height:max(720px,100svh)}
+ .hero::after{inset:9px}
+ .hero .bg img{object-position:52% 35%}
+ .hero .title{padding:5rem 1.1rem 2.5rem}
+ .title .mono{width:78px;height:78px}
+ .hero h1{font-size:clamp(3.8rem,19vw,6.2rem)}
+ .title .date{font-size:1.1rem}
+ .lives{padding-top:9rem}
+ .story{padding-top:5.5rem;padding-bottom:6rem}
+ .story .iris{height:72svh}
+ .promise{min-height:86svh;padding-inline:1.5rem}
+ .promise .carve{padding:2rem 1.2rem}
+ .when{padding-inline:2rem}
+ .medal{width:min(82vw,420px)}
+ .day{padding-inline:1.6rem}
+ footer{min-height:70svh}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .bg{animation:none}
+ .hero .bg img{transform:none}
+}
