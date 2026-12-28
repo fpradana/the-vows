@@ -12,6 +12,11 @@ guestInfo:"Mohon tiba 30 menit sebelum akad. Undangan berlaku untuk 2 orang (dem
 events:[
  {name:"Akad Nikah",start:"2027-06-19T09:00:00+07:00",end:"2027-06-19T10:30:00+07:00",note:"Prosesi akad & doa bersama keluarga"},
  {name:"Resepsi",start:"2027-06-19T11:00:00+07:00",end:"2027-06-19T14:00:00+07:00",note:"Ramah tamah & jamuan untuk seluruh tamu"}],
+rsvp:{enabled:true,maxGuests:2,deadline:"2027-06-05T23:59:00+07:00"},
+gift:{enabled:true,bank:"Bank Contoh (demo)",holder:"Alana & Raka (fiktif)",
+ account:"0000 0000 0000",note:"Kehadiran dan doa Anda adalah hadiah terindah. Amplop digital bersifat opsional (demo — bukan rekening asli)."},
+music:{enabled:false,src:"",title:""},
+backend:{mode:"demo",endpoint:""},
 blessing:"Mohon doa restu untuk langkah baru kami.",batik:true,
 vow:"Saling menjaga, saling mendengar, dan selalu pulang ke satu rumah.",
 // Crop focus per photo slot: [mobile, desktop]

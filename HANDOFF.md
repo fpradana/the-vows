@@ -177,3 +177,10 @@ Phase 2B merged to main via PR #4 (`8013b0a`); Pages deploy triggered by merge (
 - Opening: embossed oxblood seal with monogram releases as curtains part; repeat visits in-session open faster; reduced motion hides seal/curtains, final states immediate.
 - Stress test: real owner photographs degraded to smartphone conditions (temporary fixture, not committed) — design remains coherent; no external licensed photos were available in this environment.
 Remaining: commercial layer (Phase 4), CSS consolidation, responsive images/fonts, Safari/real-device, deployed-build verification after Pages crawl refresh.
+
+## Phase 4 — commercial product & reusable engine (branch `feature/phase-4-commercial-product`)
+Phase 3 merged PR #5 (`37ebe97`). Deployment discrepancy investigated: workflow stages files directly from checkout; public crawl lagged merges. CI now writes `_site/version.json` with deployed SHA — verify production via that file, not HTTP 200.
+- `engine.js`: shared validation + async data-adapter contract for THE VOWS / JANJI NUSANTARA / EVERBLOOM. Only demo adapter ships (localStorage, UI-labelled demo, not a shared DB).
+- RSVP response card (attendance, guest limit, deadline, duplicate/update, loading/error/success), guestbook (textContent-only rendering, empty state, moderation-ready status), gift (fictional demo bank, clipboard states), music controller (disabled, no track committed).
+- `docs/ARCHITECTURE.md`: Supabase free-tier recommendation, RLS/token model, spam strategy, costs, security notes.
+Blockers for production: owner-approved Supabase project + credentials, real gift details per wedding, licensed music track, organizer moderation UI. Do not merge Phase 4 without approval.
