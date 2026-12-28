@@ -98,3 +98,10 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 - Added regression coverage for visual tokens, section hierarchy and mobile layout contracts.
 - Commits: `be54df9`, `404260c`.
 - Verification: source-level regression only at commit time. Do not claim a visual score improvement or browser-rendering pass without fresh screenshots at mobile, tablet and desktop sizes. Confirm the latest Pages deployment before sharing as the live review version.
+
+
+## Visual direction correction — 2026-12-28
+- The Iterations 18–21 CSS override was rejected after visual feedback: it flattened the existing layered, celebratory design and made the invitation feel too plain.
+- Reverted that entire CSS override. Earlier visual system and the separate photo-story/gallery refinements remain intact.
+- Removed the two regression assertions that only tested the rejected styling direction.
+- Do not repeat a global palette/section simplification. Future iterations must preserve the existing richly layered botanical/batik character, with improvements targeted at specific composition defects and verified against actual browser screenshots before acceptance.
