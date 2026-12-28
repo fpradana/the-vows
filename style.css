@@ -146,3 +146,20 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
 /* Iteration 03 — position orchid by species, not fragile DOM order */
 .hero .f-anggrek{left:0!important;right:auto!important;top:0!important;bottom:auto!important;width:min(22%,150px)!important;max-width:150px}
 @media(min-width:900px){.hero .f-anggrek{left:0!important;top:0!important;width:min(18%,180px)!important;max-width:180px}}
+
+
+/* Iteration 04 — comprehensive reduced-motion fallback */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+ }
+ html{scroll-behavior:auto!important}
+ .gallery-item{opacity:1!important;translate:none!important}
+ .gallery-item img{transform:none!important;filter:none!important}
+ .f{opacity:1!important;scale:1!important;translate:none!important;rotate:var(--r)!important}
+ .hang{transform:none!important}
+ [data-draw] path{stroke-dashoffset:0!important}
+ .arch,.tall,.strip,.card,.iris,.round,footer .bg{translate:none!important;rotate:none!important;scale:1!important;clip-path:none!important}
+}
