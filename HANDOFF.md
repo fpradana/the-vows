@@ -184,3 +184,16 @@ Phase 3 merged PR #5 (`37ebe97`). Deployment discrepancy investigated: workflow 
 - RSVP response card (attendance, guest limit, deadline, duplicate/update, loading/error/success), guestbook (textContent-only rendering, empty state, moderation-ready status), gift (fictional demo bank, clipboard states), music controller (disabled, no track committed).
 - `docs/ARCHITECTURE.md`: Supabase free-tier recommendation, RLS/token model, spam strategy, costs, security notes.
 Blockers for production: owner-approved Supabase project + credentials, real gift details per wedding, licensed music track, organizer moderation UI. Do not merge Phase 4 without approval.
+
+## Phase 4G-4H premium polish (branch `redesign/phase-4g-4h-premium-polish`)
+Baseline main `80c6bc6` verified deployed: live `version.json` sha matches main; names Rachma Hermawan & Fauzan Pradana, monogram R&F.
+- CSS exact-duplicate rules removed (11 rules, 64,136 -> 63,655 bytes before polish block).
+- Story caption bands, gallery numbered printed captions + inner frame, commercial focus/checked states, motion signatures (countdown unit sequence, programme ink-in).
+- Performance audit: photos total 1,842,050 bytes (13 files incl. hero reuse; 12 unique slots, 6 gallery tiles), fonts 328KB TTF. 640w WebP variants generated locally total 442,364 bytes (~76% smaller) BUT push tooling here is text-only, so variants are NOT in this branch and srcset wiring was deliberately reverted to avoid 404s. Owner action: commit `assets/photos/640/*.webp` (regenerate: resize width 640, WebP q78) or add a CI step, then enable srcset `640w/1200w` with sizes `(max-width:759px) 92vw, 60vw`.
+- QA: overflow 0 at 320/360/390/430/768/1024/1440/1920 (Chromium emulation, not real devices; no Safari/WebKit available here), unit + rendered QA pass.
+
+## Phase 4I-4K creative overhaul (branch `redesign/phase-4i-4k-creative-overhaul`)
+Three hero prototypes rendered at 390/768/1440: A Grand Wedding Portal (full-bleed photo, floating plaque), B Heirloom Stationery (layered paper, offset oxblood shadow), C Romantic Garden Editorial (asymmetric oversized type, elliptical photo). Selected hybrid A+B: portal depth/gradient + heirloom offset shadow; C rejected (type fought plaque readability, ellipse crop risked faces).
+Overhaul: hero portal gradient + heirloom plaque, botanical foreground depth, couple asymmetry, story chapter differentiation (oval/sheet/circle), album prints on ivory table with varied rotation, vows textile climax with larger words, closing album page, commercial stationery coherence, rotated guestbook notes, motion signatures for vows/RSVP.
+Responsive images: binary push still unavailable in this environment; CI-generation workflow patch remains the reliable route (generate 640w WebP in staging step, then enable srcset). Not silently abandoned; no broken srcset shipped.
+QA: overflow 0 at 320-1920 (Chromium emulation), tests + rendered QA pass. Independent score below 92 threshold — see report.
