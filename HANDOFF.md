@@ -54,3 +54,27 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 - GitHub source edits and commit history inspected.
 - No browser runtime, screenshot, cross-viewport, accessibility-tree, Lighthouse or Vercel deployment verification was available in this pass.
 - Do not mark the orchid overlap, reduced-motion behavior, or countdown runtime as visually/browser-QA passed until those checks are run.
+
+
+## Continued work — iterations 06–08 (2026-12-28)
+
+### Iteration 06 — semantic navigation and event date
+- Added a keyboard-accessible skip link to the invitation content.
+- Added a semantic `main` landmark target and a machine-readable `time[datetime]` for the displayed wedding date.
+- Added explicit accessible labels and button types to share and calendar actions.
+- Commit: `762310e`.
+
+### Iteration 07 — tablet and keyboard layout
+- Added a visible-on-focus skip link and stronger focus indicators for links/buttons.
+- Enforced 44px minimum button height.
+- Added a tablet-specific hero composition for 760–899px rather than letting tablet inherit the narrow phone layout or the 900px desktop layout.
+- Rebalanced the gallery grid at tablet widths and made mobile gallery row sizing fluid.
+- Commit: `4e0d206`.
+
+### Iteration 08 — initial loading
+- Prioritized the hero image with eager loading and high fetch priority.
+- Added `font-display: swap` to local font faces to avoid invisible text during font loading.
+- Commits: `4994804` and `5a3fd10`.
+
+### Verification caveat
+- Changes are source-level edits only. No live browser screenshot, keyboard traversal, Lighthouse/Core Web Vitals, network waterfall, Safari or physical-device verification was performed in this pass. Do not treat these as runtime QA passes.
