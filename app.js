@@ -121,3 +121,83 @@ $("ics").onclick=()=>{
 };
 
 $("blessing").textContent=EVENT.blessing;document.body.classList.toggle("batik",EVENT.batik);
+
+/* Phase 4 — RSVP, guestbook, gift, music (demo adapter; see docs/ARCHITECTURE.md) */
+(() => {
+ const adapter = Engine.demoAdapter();
+ const guestParam = new URLSearchParams(location.search).get("to");
+ const guestDisplay = Invitation.cleanName(guestParam, EVENT.guest);
+ if (guestParam) { $("rsvp-name").value = guestDisplay; $("wish-name").value = guestDisplay; }
+ const showError = (id, errors) => {
+  const el = $(id), msgs = Object.values(errors);
+  el.hidden = !msgs.length; el.textContent = msgs.join(" ");
+ };
+ $("rsvp-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = { name: $("rsvp-name").value,
+   attendance: document.querySelector('input[name="attendance"]:checked')?.value,
+   guests: $("rsvp-guests").value, message: $("rsvp-message").value };
+  const v = Engine.validateRsvp(input, EVENT.rsvp || {});
+  showError("rsvp-error", v.errors);
+  if (!v.ok) return;
+  const btn = e.target.querySelector(".submit");
+  btn.disabled = true; btn.textContent = "Mengirim…";
+  try {
+   const r = await adapter.submitRsvp(v.value);
+   const s = $("rsvp-success"); s.hidden = false;
+   s.textContent = (r.updated ? "Konfirmasi Anda telah diperbarui. " : "Terima kasih, konfirmasi Anda tercatat. ")
+    + "(Demo: tersimpan hanya di perangkat ini.)";
+   e.target.hidden = true;
+  } catch {
+   showError("rsvp-error", { x: "Gagal mengirim. Silakan coba lagi." });
+   btn.disabled = false; btn.textContent = "Kirim Konfirmasi";
+  }
+ });
+ const renderWishes = async () => {
+  const wishes = await adapter.listWishes();
+  const list = $("wish-list");
+  if (!wishes.length) {
+   const p = document.createElement("p"); p.className = "wish-empty";
+   p.textContent = "Belum ada ucapan. Jadilah yang pertama menyampaikan doa.";
+   list.replaceChildren(p); return;
+  }
+  list.replaceChildren(...wishes.map(w => {
+   const note = document.createElement("article"); note.className = "wish-note";
+   const msg = document.createElement("p"); msg.textContent = w.message;
+   const from = document.createElement("footer"); from.textContent = "— " + w.name;
+   note.append(msg, from); return note;
+  }));
+ };
+ renderWishes();
+ $("wish-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = Engine.validateWish({ name: $("wish-name").value, message: $("wish-message").value });
+  showError("wish-error", v.errors);
+  if (!v.ok) return;
+  await adapter.submitWish(v.value);
+  $("wish-message").value = "";
+  renderWishes();
+ });
+ if (EVENT.gift?.enabled) {
+  $("gift-note").textContent = EVENT.gift.note || "";
+  $("gift-bank").textContent = EVENT.gift.bank || "";
+  $("gift-account").textContent = EVENT.gift.account || "";
+  $("gift-holder").textContent = EVENT.gift.holder ? "a.n. " + EVENT.gift.holder : "";
+  $("copy-account").addEventListener("click", async () => {
+   try {
+    await navigator.clipboard.writeText((EVENT.gift.account || "").replace(/\s/g, ""));
+    $("copy-status").textContent = "Nomor rekening tersalin.";
+   } catch { $("copy-status").textContent = "Gagal menyalin — silakan salin manual."; }
+  });
+ } else { $("gift").hidden = true; }
+ if (EVENT.music?.enabled && EVENT.music.src) {
+  const audio = new Audio(EVENT.music.src); audio.loop = true;
+  const btn = $("music-toggle"); btn.hidden = false;
+  btn.addEventListener("click", async () => {
+   if (audio.paused) { await audio.play().catch(() => {}); }
+   else audio.pause();
+   btn.setAttribute("aria-pressed", String(!audio.paused));
+   btn.setAttribute("aria-label", audio.paused ? "Putar musik latar" : "Jeda musik latar");
+  });
+ }
+})();

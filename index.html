@@ -40,5 +40,49 @@
 <p class="venue-actions"><a id="directions" href="#" target="_blank" rel="noopener noreferrer">Lihat Lokasi</a>
 <button id="ics" type="button" aria-label="Unduh jadwal pernikahan ke kalender">Simpan ke Kalender</button></p></div>
 <dl class="guest-info" id="guest-info"></dl></div></section>
+<section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+<p class="eyebrow chapter">KONFIRMASI KEHADIRAN</p>
+<div class="response-card">
+<h2 id="rsvp-title">RSVP</h2>
+<p class="card-lede">Merupakan kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.</p>
+<form id="rsvp-form" novalidate>
+<label>Nama Anda<input id="rsvp-name" name="name" maxlength="80" autocomplete="name" required></label>
+<fieldset><legend>Konfirmasi kehadiran</legend>
+<label class="choice"><input type="radio" name="attendance" value="attending"> Berkenan Hadir</label>
+<label class="choice"><input type="radio" name="attendance" value="unable"> Berhalangan Hadir</label></fieldset>
+<label id="rsvp-guests-wrap">Jumlah tamu
+<select id="rsvp-guests" name="guests"><option value="1">1 orang</option><option value="2">2 orang</option></select></label>
+<label>Pesan untuk mempelai <span class="optional">(opsional)</span>
+<textarea id="rsvp-message" name="message" maxlength="500" rows="3"></textarea></label>
+<p class="form-error" id="rsvp-error" role="alert" hidden></p>
+<button class="submit" type="submit">Kirim Konfirmasi</button>
+<p class="demo-note" id="rsvp-demo">Mode demo — respons tersimpan hanya di perangkat ini dan tidak dikirim ke penyelenggara.</p>
+</form>
+<p class="form-success" id="rsvp-success" role="status" hidden></p>
+</div></section>
+<section class="wishes" id="wishes" aria-labelledby="wishes-title">
+<p class="eyebrow chapter">BUKU TAMU</p>
+<h2 id="wishes-title">Ucapan &amp; <em>Doa</em></h2>
+<form id="wish-form" class="wish-form" novalidate>
+<label>Nama Anda<input id="wish-name" maxlength="80" autocomplete="name" required></label>
+<label>Ucapan &amp; doa<textarea id="wish-message" maxlength="280" rows="3" required></textarea></label>
+<p class="form-error" id="wish-error" role="alert" hidden></p>
+<button class="submit" type="submit">Kirim Ucapan</button>
+<p class="demo-note">Mode demo — ucapan tersimpan hanya di perangkat ini.</p>
+</form>
+<div id="wish-list" class="wish-list" aria-live="polite"></div>
+</section>
+<section class="gift" id="gift" aria-labelledby="gift-title">
+<div class="gift-card">
+<p class="eyebrow chapter">TANDA KASIH</p>
+<h2 id="gift-title">Amplop <em>Digital</em></h2>
+<p id="gift-note"></p>
+<p class="gift-bank" id="gift-bank"></p>
+<p class="gift-account" id="gift-account"></p>
+<p class="gift-holder" id="gift-holder"></p>
+<button id="copy-account" type="button">Salin Nomor Rekening</button>
+<p class="copy-status" id="copy-status" role="status"></p>
+</div></section>
+<button id="music-toggle" type="button" hidden aria-pressed="false" aria-label="Putar musik latar">♪</button>
 <footer data-scene><div class="flora" data-flora="end" aria-hidden="true"></div><div class="closing-photo ph"><img src="assets/photos/13.webp" alt="Siluet pasangan di depan bangunan" loading="lazy" decoding="async"></div><div><svg class="mono" viewBox="0 0 120 120" aria-label="A dan R"><circle cx="60" cy="60" r="56" pathLength="1"/><circle cx="60" cy="60" r="49" pathLength="1"/><text x="60" y="73">A&amp;R</text></svg><p class="closing-names">Alana &amp; Raka</p><p>Sampai jumpa di hari kami.</p><a href="#">Kembali ke awal</a></div></footer>
-</main><script src="event-utils.js"></script><script src="config.js"></script><script src="flora.js"></script><script src="app.js"></script></html>
+</main><script src="event-utils.js"></script><script src="engine.js"></script><script src="config.js"></script><script src="flora.js"></script><script src="app.js"></script></html>
