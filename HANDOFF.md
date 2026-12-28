@@ -115,3 +115,14 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 - Added regression checks for ornamental assets, section layering, hero cover frame and paired action styling.
 - Commits: `aa99ecf`, `41e8dec`, `0722aef`.
 - Visual browser screenshots are still required before changing the subjective quality score. Do not claim the design is visually accepted based only on source-level tests.
+
+
+## Iterations 26–28 — concept-led richness + readability (2026-12-28)
+- Design rule confirmed: rich but curated; ornament must support the story and never compete with text or faces.
+- Kept existing forest/oxblood/ivory/gold palette, botanical SVGs, kawung/truntum motifs, and asymmetrical photo grid.
+- Refined readable text widths and balanced headings across couple profiles, story, gallery, promise, countdown and programme.
+- Increased caption gradient backing and line-height for readability over varied photographs.
+- Improved mobile type sizes, paragraph spacing, and content padding; added a high-contrast preference treatment.
+- Added regression tests for reading hierarchy, image-caption contrast and ornamental/content layer order.
+- Commits: `94ed93d`, `8f7ab52`, `403a19c`.
+- No browser screenshot inspection has been performed in this pass. Visual acceptance and score remain pending actual desktop/tablet/mobile review.
