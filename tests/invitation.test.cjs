@@ -56,3 +56,18 @@ test("keyboard main target, static visible names, noindex and helper load order"
  assert.match(html,/rel="preload" as="image" href="assets\/photos\/01\.webp"/);
  assert.ok(html.indexOf('src="event-utils.js"')<html.indexOf('src="app.js"'));
 });
+
+test("primary interactive controls retain keyboard focus visibility and touch sizing",()=>{
+ const css=read("style.css");
+ assert.match(css,/a:focus-visible,button:focus-visible/);
+ assert.match(css,/button\{min-height:44px\}/);
+ assert.match(css,/\.title a,\.title button\{min-height:48px/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+ assert.match(css,/a:hover,button:hover/);
+});
+test("public metadata has no contradictory noindex directive",()=>{
+ assert.doesNotMatch(html,/name="robots" content="noindex"/);
+ assert.match(html,/property="og:title"/);
+ assert.match(html,/property="og:description"/);
+ assert.match(html,/name="twitter:card"/);
+});
