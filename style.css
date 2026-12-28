@@ -1,4 +1,4 @@
-@font-face{font-family:G;src:url(fonts/Gloock-Regular.ttf)}@font-face{font-family:C;src:url(fonts/CrimsonPro-Regular.ttf)}@font-face{font-family:C;font-style:italic;src:url(fonts/CrimsonPro-Italic.ttf)}
+@font-face{font-family:G;src:url(fonts/Gloock-Regular.ttf);font-display:swap}@font-face{font-family:C;src:url(fonts/CrimsonPro-Regular.ttf);font-display:swap}@font-face{font-family:C;font-style:italic;src:url(fonts/CrimsonPro-Italic.ttf);font-display:swap}
 :root{--ink:#191818;--paper:#f4f0e8;--ox:#702c38;--gold:#c6a86a}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--ink);color:var(--paper);font:19px/1.5 C,Georgia,serif;text-align:center}
 h1,h2,h3{font:400 1em/1 G,Georgia,serif}h2{font-size:clamp(3rem,12vw,6.5rem)}h2 em{display:block;font:italic .6em C;color:var(--ox)}h3{font-size:clamp(2rem,8vw,3rem)}
