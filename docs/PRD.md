@@ -22,3 +22,6 @@ Couples commissioning premium invitations, wedding planners, guests on mobile de
 Functional keyboard/touch navigation, 360/390/768/1440 layout, readable contrast, image loading fallback, reduced motion, calendar validity, RSVP boundary/negative cases, locale persistence, static export and browser regression. Visual quality judged from actual captures and user review, not self-certified scores.
 ## Commercial gates
 Rights-cleared couple photos and fonts/music; privacy and consent review; actual event data validation; secure RSVP backend; client admin workflow; hosting terms; real-device tests.
+
+## Mandatory visual-first mandate (owner directive)
+The invitation is a visual-heavy premium experience, not a functional template. Creative acceptance weighting: art direction 40%, motion 30%, visual storytelling 20%, functional usability 10%. Security, accessibility, core functionality and privacy remain non-negotiable gates independent of weighting. Target 95/100 creative quality requires actual visual and motion review, not self-certification. Prioritize mobile first impression, coherent original imagery, typography, transitions and emotional pacing before secondary features.
