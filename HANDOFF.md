@@ -158,3 +158,13 @@ Iterations, each rendered in Chromium and inspected before continuing:
 2. Story chapters with beat labels and arch opening; gallery album with offset middle column, printed captions, veiled truntum field; promise/countdown motif fields calmed to material scale.
 3. Closing finale: arched closing photograph + names (was black void); countdown chapter label; programme heading solid dark gold for contrast.
 QA: unit tests + `scripts/visual-qa.mjs` at 360/390/768/1440 (see Phase 0 entry). Safari, real devices, RSVP/commercial features, responsive images/fonts remain outstanding.
+
+## Phase 2B — advanced visual craftsmanship (branch `redesign/phase-2b-visual-craftsmanship`)
+Phase 1–2 merged to main via PR #3 (`9c72b2b`); this branch must not merge without approval.
+- Hero plaque is now ivory stationery (ink/oxblood on paper, embossed gold contour) at all widths; leaf grounds gained paper grain + top light; curtains are large-scale veiled kawung.
+- Arch de-repeated: story opening organic oval, closing full-bleed album page, gallery layered rotated prints.
+- Gallery album: establishing print, intimate rotated pair, feature, detail, panorama finale (desktop); establishing/pair/feature/detail/finale (mobile).
+- Botanicals recomposed in flora.js (hero canopy corners, sparse gallery corners, kenanga removed from hero foot).
+- Motion implemented and frame-captured: curtain opening, plaque rise, story gold thread, closing rise; reduced-motion verified in Chromium emulation (curtains hidden, final states immediate).
+- Ordinary-photography stress fixture (temporary, not committed): composition, typography and frames carry the design without elaborate photography.
+Remaining: countdown/programme information design, commercial layer, CSS consolidation, responsive images, Safari/real-device.

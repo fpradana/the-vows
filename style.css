@@ -1172,3 +1172,115 @@ footer{place-items:center}
 footer>div:last-child{padding-top:4.6rem;background:linear-gradient(transparent,#19080cee 30%)}
 .closing-names{font:400 clamp(2rem,7vw,3rem)/1.05 G,Georgia,serif;color:#f1dca6;margin-bottom:.5rem}
 @media(min-width:900px){.closing-photo{width:min(34vw,460px)}}
+
+/* Phase 2B — advanced craftsmanship.
+   Arch used selectively; stationery plaque; material depth; album gallery. */
+
+/* Material: fine paper grain + top light on leaf grounds (no flat CSS) */
+.hero,.story,footer{
+ background-image:
+  radial-gradient(120% 80% at 50% -10%,#2d554355,transparent 60%),
+  radial-gradient(circle at 18% 22%,#ffffff10 0 1px,transparent 1.6px),
+  radial-gradient(circle at 72% 64%,#ffffff0d 0 1px,transparent 1.6px),
+  linear-gradient(rgba(16,37,29,.88),rgba(13,30,23,.95)),
+  url(assets/kawung.svg);
+ background-size:auto,23px 23px,29px 29px,auto,420px;
+}
+body:not(.batik) .hero,body:not(.batik) .story,body:not(.batik) footer{
+ background-image:radial-gradient(120% 80% at 50% -10%,#2d554355,transparent 60%),
+  radial-gradient(circle at 18% 22%,#ffffff10 0 1px,transparent 1.6px),
+  linear-gradient(#163327,#0d1e17);background-size:auto,23px 23px,auto}
+.story{background-image:
+  radial-gradient(120% 80% at 50% -10%,#2d554355,transparent 60%),
+  radial-gradient(circle at 18% 22%,#ffffff10 0 1px,transparent 1.6px),
+  linear-gradient(rgba(29,58,47,.93),rgba(23,45,36,.96)),
+  url(assets/kawung.svg);background-size:auto,23px 23px,auto,300px}
+footer{background-image:
+  radial-gradient(120% 80% at 50% -10%,#702c3840,transparent 60%),
+  radial-gradient(circle at 18% 22%,#ffffff10 0 1px,transparent 1.6px),
+  linear-gradient(#1c1a1a,#120d0e);background-size:auto,23px 23px,auto}
+
+/* Hero plaque becomes ivory stationery — light, embossed, layered.
+   Names in ink/oxblood on paper; gold contour; soft paper shadow. */
+.hero .title{
+ background:
+  radial-gradient(circle at 22% 18%,#c6a86a14 0 1px,transparent 1.6px),
+  linear-gradient(165deg,#fffdf6,#f6ecd6 58%,#fffaf0);
+ background-size:19px 19px,auto;
+ color:#241d19;
+ box-shadow:0 34px 70px #0009,inset 0 0 0 1px #c6a86a88,inset 0 2px 0 #ffffff;
+}
+.hero .title::before{border-color:#b99756;outline-color:#b9975655;background:none}
+.hero h1{color:#1d3a2f;text-shadow:none}
+.hero h1 em{color:#702c38}
+.hero .date{color:#702c38;text-shadow:none}
+.hero .title>p:not(.date){color:#3f3329;text-shadow:none}
+.hero .mono circle{stroke:#b18a49}
+.hero .mono text{fill:#702c38}
+.hero .title a{background:linear-gradient(135deg,#7e3542,#5d2230);color:#fffaf0;
+ box-shadow:0 10px 24px #702c3855,inset 0 1px #ffffff44}
+.hero .title a:hover{background:#702c38;color:#fffaf0}
+.hero .title button{background:transparent;border-color:#b18a49;color:#5d4a26}
+.hero .title button:hover{background:#f1dca6;color:#241b13}
+.hero .title .demo-note{color:#62564b;opacity:.85}
+.hero .title::after{color:#b18a49}
+@media(min-width:900px){
+ .hero .title{margin:4svh 0 4svh 5vw;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:220px 220px 18px 18px;
+  padding:4.6rem 2.6rem 3rem;width:min(44vw,620px)}
+ .hero .title::before{inset:.7rem;border-radius:210px 210px 12px 12px}
+ .hero{align-items:center}
+}
+@media(min-width:760px) and (max-width:899px){
+ .hero .title{justify-content:center;padding-top:5rem}
+ .hero h1{font-size:clamp(3.4rem,9.2vw,5rem)}
+}
+
+/* Arch de-repetition: story opening organic oval, vows oval ring,
+   closing full-bleed album page with scalloped top edge. */
+.rain .iris{border-radius:48% 52% 46% 54%/38% 40% 60% 62%}
+@media(min-width:900px){.story .rain .iris{border-radius:48% 52% 46% 54%/38% 40% 60% 62%}}
+.carve{filter:drop-shadow(0 24px 40px #1a050966)}
+.closing-photo{width:min(92vw,560px);aspect-ratio:16/11;border-radius:18px;
+ margin-top:6rem;box-shadow:0 0 0 10px #191818,0 0 0 11px #c6a86a99,0 40px 80px #000b}
+@media(min-width:900px){.closing-photo{width:min(56vw,760px)}}
+
+/* Gallery album: establishing print, intimate pair, feature, detail pair,
+   panorama finale. Layered prints with slight rotation on the pair. */
+.gallery-grid{
+ grid-template-columns:repeat(12,minmax(0,1fr));
+ grid-template-areas:
+  "a a a a a b b b c c c c"
+  "a a a a a b b b c c c c"
+  "d d d d d d d d e e e e"
+  "f f f f f f f f f f f f";
+ gap:clamp(14px,2vw,26px);
+}
+.gallery-item:nth-child(2){translate:0 40px;rotate:1.1deg}
+.gallery-item:nth-child(3){rotate:-1deg}
+.gallery-item:nth-child(5){translate:0 0}
+.gallery-item:nth-child(1) img{aspect-ratio:4/5}
+.gallery-item:nth-child(6) img{aspect-ratio:21/8}
+.gallery-head h2{font-size:clamp(3.2rem,8vw,6rem)}
+@media(max-width:759px){
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"a a" "b c" "d d" "e e" "f f";gap:14px}
+ .gallery-item:nth-child(1) img{aspect-ratio:4/5}
+ .gallery-item:nth-child(2){translate:0 18px}
+ .gallery-item:nth-child(5) img{aspect-ratio:16/9}
+ .gallery-item:nth-child(6) img{aspect-ratio:16/9}
+ .gallery-grid{margin-bottom:18px}
+}
+
+/* Motion: plaque rises as stationery, arch photograph settles,
+   story beats draw a gold thread. Once only; reduced motion kills all. */
+@keyframes plaqueRise{from{opacity:0;translate:0 34px}to{opacity:1;translate:0 0}}
+.hero .title{animation:plaqueRise 1.5s .9s cubic-bezier(.2,.8,.2,1) both}
+.beat{position:relative}
+.seen .beat::after{content:"";display:block;height:1px;width:64px;margin:.55rem auto 0;
+ background:linear-gradient(90deg,transparent,#c6a86a,transparent);
+ animation:thread 1.6s ease both}
+@keyframes thread{from{scale:0 1}to{scale:1 1}}
+.seen .closing-photo{animation:plaqueRise 1.6s cubic-bezier(.2,.8,.2,1) both}
+.curtain{background-image:linear-gradient(rgba(18,41,31,.82),rgba(18,41,31,.9)),url(assets/kawung.svg);
+ background-size:auto,340px}
+body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#12291f)}

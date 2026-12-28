@@ -18,7 +18,7 @@ test("gallery eyebrow and caption colours meet AA on ivory",()=>{
  assert.ok(contrast("#4e4037","#fffaf0")>=4.5);
 });
 test("gallery grid is portrait-first with captions below photographs",()=>{
- assert.match(phase0,/grid-template-areas:"a b c" "d d e" "f f f"/);
+ assert.match(css,/grid-template-areas:\s*"a a a a a b b b c c c c"/);
  assert.match(phase0,/\.gallery-item img\{[^}]*aspect-ratio:3\/4/);
  assert.match(phase0,/\.gallery-item figcaption\{[^}]*position:static/);
  assert.ok(!css.includes(".gallery-item:nth-child(6){aspect-ratio:4/5"));

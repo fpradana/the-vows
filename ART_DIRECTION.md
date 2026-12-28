@@ -6,12 +6,17 @@ note, including `docs/ART_DIRECTION.md` (minimalist editorial, rejected)
 and all session handoffs. If code and this document disagree, this
 document wins and the code is a defect.
 
-## Signature
-One shape carries the brand: **the arch**. Hero photograph, hero plaque,
-bride portrait, story opening and closing finale are arches. Rectangles
-mean "printed matter" (story sheet, programme card, gallery prints).
-The memorable moment is the opening: an arched photograph under a
-botanical canopy, overlapped by an arch-topped invitation plaque.
+## Signature (Phase 2B refinement)
+The arch is the signature, used **selectively**: hero photograph and
+ivory stationery plaque, bride portrait. Complementary vocabulary:
+organic oval (story opening), printed sheet (story middle), circle
+(story finale), scalloped medallion (vows/countdown), layered rotated
+prints (gallery pair), full-bleed album page (closing). Rectangles mean
+printed matter. The memorable moment is the opening: arched photograph
+under a botanical canopy, overlapped by an ivory arch-topped plaque.
+Leaf grounds carry fine paper grain and top light — never flat CSS.
+Composition must survive ordinary substitute photography: typography,
+frames and material carry the luxury, photographs elevate it.
 
 ## Colour roles
 - Leaf `#10251d / #1d3a2f` — ground, ceremony, reading plaques.
