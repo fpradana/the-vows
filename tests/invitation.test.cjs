@@ -100,3 +100,22 @@ test("story reveal is progressive enhancement with a no-observer fallback",()=>{
  assert.match(app,/scenes\.forEach\(e=>e\.classList\.add\("seen"\)\)/);
  assert.match(app,/photoQuery\.addListener\?\.\(applyPhotos\)/);
 });
+
+test("premium editorial art direction tokens and section hierarchy are present",()=>{
+ const css=read("style.css");
+ assert.match(css,/--ink:#17251f/);
+ assert.match(css,/--paper:#f5f0e7/);
+ assert.match(css,/--gold:#c9ad73/);
+ assert.match(css,/\.hero::after/);
+ assert.match(css,/\.story \.sheet::before/);
+ assert.match(css,/\.promise \.carve/);
+ assert.match(css,/\.medal/);
+ assert.match(css,/\.day \.card/);
+});
+test("hero, programme and footer preserve compact mobile composition",()=>{
+ const css=read("style.css");
+ assert.match(css,/@media\(max-width:759px\)/);
+ assert.match(css,/\.hero h1\{font-size:clamp\(3\.8rem,19vw,6\.2rem\)\}/);
+ assert.match(css,/\.card #programme/);
+ assert.match(css,/footer\{min-height:70svh\}/);
+});
