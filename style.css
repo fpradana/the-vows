@@ -1434,8 +1434,20 @@ body.returning .hero .title{animation-delay:.35s}
 .response-card select{background:#fffdf6}
 .response-card input:focus,.response-card textarea:focus,.wish-form input:focus,.wish-form textarea:focus{
  outline:none;border-bottom:2px solid #702c38;background:#fffdf688}
+.wish-form{box-shadow:0 12px 28px #4b34251c,inset 0 2px 0 #ffffff}
 .wish-note{box-shadow:0 4px 14px #2a1c1414;border-radius:3px 14px 3px 14px;
  background:radial-gradient(circle at 20% 16%,#c6a86a12 0 1px,transparent 1.6px),
   linear-gradient(170deg,#fffdf6,#f8efdb);background-size:17px 17px,auto}
 .rsvp .eyebrow,.gift .eyebrow{color:#e8cf9a}
 @media(min-width:900px){.response-card{max-width:640px}}
+
+/* Phase 4C — practical rhythm and writing affordances. */
+.rsvp,.wishes,.gift{padding-block:clamp(3.8rem,8vw,6rem)}
+.response-card textarea,.wish-form textarea{min-height:112px;resize:vertical;background:#fffdf655}
+.response-card input:not([type=radio]),.wish-form input{background:#fffdf655}
+.response-card .choice:focus-within{outline:2px solid #702c38;outline-offset:3px}
+.response-card .choice:has(input:checked){border-color:#702c38;background:#f5e9df}
+.response-card .form-success{overflow-wrap:anywhere}
+.wish-note footer{background:none;padding:0;display:block;color:#702c38}
+@media(max-width:759px){.day .card{padding-block:3rem 2.4rem}.programme-date{margin-bottom:1.1rem}.event-sep{margin:.7rem 0}.wish-list{grid-template-columns:minmax(0,1fr)}}
+
