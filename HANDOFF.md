@@ -24,3 +24,9 @@
 Fixed: oversized blooms on wide screens, desktop/tablet hero, story and gallery layout, squeezed frame text, clipped flora SVGs, 404 probes. Redrew kenanga, leaf sprays, tuberose and jasmine garland in `art.py` (run `python3 art.py` to regenerate).
 Checked in Chrome at 1440x900, 1920x1080, 1024x768, 768x1024, 390x844, 375x812, 430x932: no horizontal overflow or console errors on the full-scroll run. Reduced motion, calendar download and share-link copy checked at 1024, 768 and 390.
 Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern is flat on desktop; photos are not resized per viewport; anggrek, melati and fern drawings only gained shading/framing; Safari, real devices, performance metrics and the Vercel deployment are unverified.
+
+
+## Iteration 02 (2026-12-28)
+- Added a tablet/desktop-only constraint for the hero orchid (`.hero .f:nth-child(3)`) at viewport widths >=760px: moved it farther left/up and capped its width at 210px to keep it clear of the centered A&R monogram.
+- Commit: `8271d62d02296eb39ac471d1b9f364c63ccc726a`.
+- Verification limitation: GitHub source diff was inspected, but no browser screenshot/render verification was available in this pass. Recheck 768x1024, 1024x768 and 1440x900 before treating the overlap as visually resolved. No other visual, motion, performance or deployment claims are made.
