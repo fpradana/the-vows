@@ -105,3 +105,13 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 - Reverted that entire CSS override. Earlier visual system and the separate photo-story/gallery refinements remain intact.
 - Removed the two regression assertions that only tested the rejected styling direction.
 - Do not repeat a global palette/section simplification. Future iterations must preserve the existing richly layered botanical/batik character, with improvements targeted at specific composition defects and verified against actual browser screenshots before acceptance.
+
+
+## Iterations 22–25 — visual richness recovery (2026-12-28)
+- Preserved the pre-existing deep green / oxblood / warm ivory / antique gold palette and the existing botanical SVG system. No global palette replacement or section simplification.
+- Restored layered ornamental treatment: kawung and truntum pattern details, inset frames, paper-like story print, floral gallery border, promise-section decorative marks, and programme-card flourishes.
+- Added a contained invitation-cover plaque behind the hero title with paired CTA contrast and responsive inset sizing.
+- Kept the earlier asymmetric gallery and unique photo allocation.
+- Added regression checks for ornamental assets, section layering, hero cover frame and paired action styling.
+- Commits: `aa99ecf`, `41e8dec`, `0722aef`.
+- Visual browser screenshots are still required before changing the subjective quality score. Do not claim the design is visually accepted based only on source-level tests.
