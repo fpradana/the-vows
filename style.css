@@ -1451,3 +1451,17 @@ body.returning .hero .title{animation-delay:.35s}
 .wish-note footer{background:none;padding:0;display:block;color:#702c38}
 @media(max-width:759px){.day .card{padding-block:3rem 2.4rem}.programme-date{margin-bottom:1.1rem}.event-sep{margin:.7rem 0}.wish-list{grid-template-columns:minmax(0,1fr)}}
 
+
+/* Phase 4D — editorial story, album and farewell craftsmanship. */
+.story .rain>p,.story .yes>p{background:#18382e;border:0;border-block:1px solid #c6a86a88;box-shadow:none;padding:1.6rem 1rem;max-width:25ch;color:#fffaf0}
+.story .beat{display:block;color:#e8cf9a;letter-spacing:.16em;margin-bottom:.8rem}
+.story .sheet>p{padding:1.2rem 1rem;line-height:1.4}
+.gallery-item{box-shadow:0 8px 22px #392a201c;border-color:#fffaf0}
+.gallery-item figcaption{line-height:1.4;overflow-wrap:anywhere}
+.gallery-item:nth-child(4){outline:3px double #b99756;outline-offset:3px}
+main>footer{min-height:0;padding:clamp(4rem,9vw,8rem) 1.25rem 3rem;row-gap:0;background-color:#201719}
+main>footer .closing-photo{margin:0 auto -1.4rem;width:min(88vw,720px);box-shadow:0 0 0 6px #201719,0 0 0 7px #c6a86a99,0 18px 40px #0005}
+main>footer>div:last-child{max-width:680px;padding:3rem 1rem 1rem;background:none}
+main>footer .closing-names{margin:.7rem 0;font-size:clamp(2rem,7vw,3.8rem)}
+main>footer a{margin-top:1.2rem;min-height:44px}
+@media(max-width:759px){.story .rain>p,.story .yes>p{margin:1.6rem auto 2rem;width:calc(100% - 3rem)}.gallery-head{margin-bottom:2rem}.gallery-item:nth-child(2){translate:none}}
