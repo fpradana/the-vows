@@ -1284,3 +1284,82 @@ footer{background-image:
 .curtain{background-image:linear-gradient(rgba(18,41,31,.82),rgba(18,41,31,.9)),url(assets/kawung.svg);
  background-size:auto,340px}
 body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#12291f)}
+
+/* Phase 3 — ceremonial timepiece, order of service, seal opening. */
+
+/* Embossed seal: wax-seal monogram that releases as curtains part. */
+.seal{
+ position:absolute;z-index:6;left:50%;top:42%;translate:-50% -50%;
+ width:118px;height:118px;border-radius:50%;
+ display:grid;place-items:center;pointer-events:none;
+ background:radial-gradient(circle at 34% 30%,#8e3b4b,#5d2230 68%,#471824);
+ border:2px solid #c6a86a;
+ box-shadow:0 18px 40px #000a,inset 0 2px 6px #ffffff33,inset 0 -8px 16px #0007,
+  0 0 0 7px #702c3866,0 0 0 8px #c6a86a88;
+ animation:sealRelease 2.6s .55s cubic-bezier(.6,0,.2,1) both;
+}
+.seal span{font:400 2rem/1 G,Georgia,serif;color:#f1dca6;letter-spacing:.04em}
+@keyframes sealRelease{
+ 0%{opacity:1;scale:1;rotate:0deg}
+ 38%{opacity:1;scale:1.06;rotate:-3deg}
+ 100%{opacity:0;scale:1.45;rotate:6deg;visibility:hidden}}
+body.returning .curtain{animation-duration:1.1s;animation-delay:.15s}
+body.returning .seal{animation-duration:1.2s;animation-delay:.1s}
+body.returning .hero .title{animation-delay:.35s}
+@media(prefers-reduced-motion:reduce){.seal{display:none}}
+
+/* Countdown timepiece: stationery medallion, tabular numerals, stable. */
+.when{padding-block:6.5rem}
+.timepiece{
+ position:relative;z-index:3;max-width:680px;margin:1.5rem auto 0;
+ padding:3.2rem 1.4rem 2.8rem;border-radius:26px;
+ background:radial-gradient(circle at 22% 18%,#c6a86a14 0 1px,transparent 1.6px),
+  linear-gradient(165deg,#fffdf6,#f6ecd6 58%,#fffaf0);
+ background-size:19px 19px,auto;
+ border:1px solid #b99756;outline:1px solid #b9975655;outline-offset:7px;
+ box-shadow:0 34px 70px #702c3833,inset 0 2px 0 #ffffff;
+ color:#241d19;
+}
+.count-date{font-style:italic;font-size:1.25rem;color:#702c38}
+.count-units{display:flex;align-items:flex-start;justify-content:center;gap:.35rem;margin-top:1.2rem}
+.count-units i{font:400 2.2rem/1.5 G,Georgia,serif;color:#b18a49;font-style:normal}
+.unit{min-width:4.6rem}
+.unit span{display:block;font:400 clamp(2.9rem,11vw,4.6rem)/1.05 G,Georgia,serif;
+ color:#1d3a2f;font-variant-numeric:tabular-nums}
+.unit small{display:block;margin-top:.35rem;font:600 .72rem/1.2 C,Georgia,serif;
+ letter-spacing:.26em;text-transform:uppercase;color:#7a5a22}
+.count-status{margin-top:1.3rem;font-style:italic;color:#5b4b3c;font-size:1.08rem}
+@media(max-width:420px){.unit{min-width:3.9rem}.count-units{gap:.15rem}}
+
+/* Programme: printed order of service. */
+.day .card{max-width:640px;padding:4.2rem 1.6rem 3rem}
+.programme-date{font-style:italic;font-size:1.3rem;color:#702c38;margin:.4rem 0 1.8rem}
+.programme{display:grid;gap:0}
+.event{padding:.4rem 0}
+.event-time{font:600 .82rem/1.3 C,Georgia,serif;letter-spacing:.24em;color:#7a5a22;margin:0}
+.event h3{font-size:clamp(1.9rem,6vw,2.5rem);color:#1d3a2f;margin:.35rem 0 .2rem}
+.event-note{color:#5b4b3c;font-style:italic;margin:.2rem auto;max-width:36ch}
+.event-sep{color:#b18a49;letter-spacing:.5em;margin:1.1rem 0;font-size:.95rem}
+.day .card #blessing{border-top:3px double #c6a86a;padding-top:1.2rem;margin-top:1.6rem}
+.venue-block{margin-top:1.4rem}
+.venue-label{font:600 .72rem/1.2 C,Georgia,serif;letter-spacing:.3em;
+ text-transform:uppercase;color:#7a5a22;margin:0}
+#venue{font:400 1.45rem/1.25 G,Georgia,serif;color:#241d19;margin:.45rem auto .2rem;max-width:30ch}
+.address{color:#5b4b3c;max-width:38ch;margin:.2rem auto}
+.venue-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.2rem}
+.venue-actions a,.venue-actions button{min-height:50px;padding:.78rem 1.5rem;font-size:1rem}
+.venue-actions a{background:linear-gradient(135deg,#7e3542,#5d2230);color:#fffaf0;border-color:#5d2230}
+.venue-actions button{background:transparent;border-color:#b18a49;color:#5d4a26}
+.guest-info{margin:2rem auto 0;max-width:480px;text-align:left;
+ border-top:1px solid #c6a86a88;padding-top:1.2rem;display:grid;gap:.55rem}
+.guest-info dt{font:600 .72rem/1.2 C,Georgia,serif;letter-spacing:.26em;
+ text-transform:uppercase;color:#7a5a22}
+.guest-info dd{color:#3f3329;margin:-.35rem 0 .4rem;line-height:1.45}
+@media(min-width:900px){.day .card{max-width:700px;padding-inline:3rem}}
+
+/* Vows: intimate oval contour, words first, motif quieter. */
+.promise{background-image:radial-gradient(90% 70% at 50% 42%,#8e3b4b66,transparent 70%),
+ linear-gradient(rgba(51,17,24,.93),rgba(42,13,19,.96)),url(assets/kawung.svg);
+ background-size:auto,auto,380px}
+.carve h2{letter-spacing:.01em}
+.carve p{font-size:clamp(1.55rem,5.4vw,2rem)}

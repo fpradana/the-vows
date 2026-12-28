@@ -11,7 +11,35 @@ for(const mono of document.querySelectorAll("svg.mono")){
 const eventDate=document.querySelector(".date time");
 eventDate.dateTime=Invitation.dateKey(EVENT.start,EVENT.timeZone||"Asia/Jakarta");
 eventDate.textContent=Invitation.dateLabel(EVENT.start,EVENT.timeZone||"Asia/Jakarta");
-$("programme").replaceChildren(...(EVENT.programme||[]).flatMap((line,i)=>i?[document.createElement("br"),document.createTextNode(line)]:[document.createTextNode(line)]));
+const tz=EVENT.timeZone||"Asia/Jakarta";
+$("programme-date").textContent=Invitation.dateLabel(EVENT.start,tz);
+$("count-date").textContent=Invitation.dateLabel(EVENT.start,tz);
+const events=(EVENT.events&&EVENT.events.length)?EVENT.events:
+ [{name:"Akad / Pemberkatan",start:EVENT.start,end:EVENT.end,note:""}];
+$("programme").replaceChildren(...events.flatMap((ev,i)=>{
+ const wrap=document.createElement("article");wrap.className="event";
+ const time=document.createElement("p");time.className="event-time";
+ time.textContent=Invitation.timeLabel(ev.start,tz)+"–"+Invitation.timeLabel(ev.end,tz)+" WIB";
+ const name=document.createElement("h3");name.textContent=ev.name;
+ wrap.append(time,name);
+ if(ev.note){const note=document.createElement("p");note.className="event-note";note.textContent=ev.note;wrap.append(note)}
+ return i?[Object.assign(document.createElement("div"),{className:"event-sep",textContent:"✦ ❧ ✦"}),wrap]:[wrap];
+}));
+$("address").textContent=EVENT.address||"";
+const dir=$("directions");
+if(EVENT.mapsUrl){dir.href=EVENT.mapsUrl}else{dir.hidden=true}
+const info=[["Busana",EVENT.dressCode],["Parkir",EVENT.parking],["Untuk Tamu",EVENT.guestInfo]]
+ .filter(([,v])=>v);
+$("guest-info").replaceChildren(...info.flatMap(([k,v])=>{
+ const dt=document.createElement("dt");dt.textContent=k;
+ const dd=document.createElement("dd");dd.textContent=v;return[dt,dd];
+}));
+// Opening ritual: embossed seal; repeat visits in the same session open faster.
+try{
+ if(sessionStorage.getItem("the-vows-opened"))document.body.classList.add("returning");
+ sessionStorage.setItem("the-vows-opened","1");
+}catch(e){}
+document.querySelector(".seal span").textContent=Invitation.monogram(EVENT);
 document.querySelector(".demo-note").hidden=!EVENT.demo;
 document.title=`The Vows: ${EVENT.bride} & ${EVENT.groom}`;
 const shareButton=$("share");
@@ -24,23 +52,21 @@ shareButton?.addEventListener("click",async()=>{
   else{$("share-status").textContent="Salin alamat undangan dari bilah alamat.";shareButton.textContent="Salin alamat undangan";}
  }catch(error){if(error.name!=="AbortError"){shareButton.textContent="Coba bagikan kembali";$("share-status").textContent="Tautan belum dibagikan. Silakan coba lagi.";}}
 });
-let countdownTimer;
+let countdownTimer,lastMinute=-1;
 function count(){
- const left=new Date(EVENT.start)-Date.now(),el=$("count");
- if(!Number.isFinite(left)){el.textContent="Jadwal belum tersedia";return;}
- if(left<=0){
-  const message=document.createElement("small");
-  message.textContent="Hari bahagia telah tiba. Terima kasih atas doanya.";
-  el.replaceChildren(message);
-  if(countdownTimer)clearInterval(countdownTimer);
-  return;
- }
- const detail=document.createElement("small");
- detail.textContent="hari, "+Math.floor(left/36e5%24)+" jam, "+Math.floor(left/6e4%60)+" menit lagi";
- el.replaceChildren(document.createTextNode(String(Math.floor(left/864e5))),detail);
+ const p=Invitation.countdownParts(EVENT.start,EVENT.end);
+ const pad=n=>String(n).padStart(2,"0");
+ $("cd-days").textContent=p.days;$("cd-hours").textContent=pad(p.hours);
+ $("cd-minutes").textContent=pad(p.minutes);$("cd-seconds").textContent=pad(p.seconds);
+ const status={before:"menuju hari bahagia kami",during:"Hari bahagia telah tiba — terima kasih atas doanya",
+  after:"Terima kasih telah menjadi bagian dari hari kami",invalid:"Jadwal belum tersedia"}[p.state];
+ $("count-status").textContent=status;
+ if(p.minutes!==lastMinute){lastMinute=p.minutes;
+  $("count-sr").textContent=p.state==="before"
+   ?`Masih ${p.days} hari, ${p.hours} jam, ${p.minutes} menit menuju pernikahan.`:status}
+ if(p.state==="after"&&countdownTimer)clearInterval(countdownTimer);
 }
-count();
-if(new Date(EVENT.start)>Date.now())countdownTimer=setInterval(count,30000);
+count();countdownTimer=setInterval(count,1000);
 let queued;function move(){queued=0;for(const e of document.querySelectorAll("[data-scene]")){const r=e.getBoundingClientRect();e.style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.9))).toFixed(3))}}
 const ask=()=>queued||=requestAnimationFrame(move);addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);move();
 // Real photo URLs are available immediately in static HTML. Apply optional owner overrides
