@@ -26,7 +26,8 @@ for(const box of document.querySelectorAll("[data-photo]")){
  img.style.objectPosition=focus[narrow?0:1];
  img.alt=EVENT.photoAlt?.[n]||`Foto pernikahan ${n}`;
  const file=EVENT.photoFiles?.[n]||`${n}.jpg`;
- const candidates=narrow?[file.replace(".webp","-m.webp"),file.replace(".jpg","-m.jpg"),file]:[file];
+ const mobile=narrow&&EVENT.mobileFiles?.[n];
+ const candidates=mobile?[mobile,file]:[file];
  const tryLoad=(index=0)=>{
    if(index>=candidates.length)return;
    const candidate=candidates[index],probe=new Image();

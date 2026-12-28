@@ -98,3 +98,27 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
 .gallery.seen .gallery-item:nth-child(5){transition-delay:.42s}
 .gallery.seen .gallery-item:nth-child(6){transition-delay:.52s}
 @media(prefers-reduced-motion:reduce){.gallery-item{opacity:1;translate:none;transition:none}}
+
+/* Visual repair */
+/* percentage padding resolved against the section width and crushed the text on wide screens */
+[data-draw]{padding:calc(min(94vw,500px)*.18)}
+.title a,.title button{margin:.8rem .5rem 0}
+.gallery-grid{grid-template-areas:"a a b" "c d b" "f e e"}
+.gallery-item:nth-child(n){grid-column:auto;grid-row:auto}
+.gallery-item:nth-child(1){grid-area:a}.gallery-item:nth-child(2){grid-area:b}.gallery-item:nth-child(3){grid-area:c}
+.gallery-item:nth-child(4){grid-area:e}.gallery-item:nth-child(5){grid-area:d}.gallery-item:nth-child(6){grid-area:f}
+@media(max-width:759px){.gallery-grid{grid-template-areas:"a a" "b c" "b d" "e e" "f f"}.gallery-item:nth-child(6){aspect-ratio:4/5;height:auto}.gallery-grid{grid-template-rows:190px 190px 190px 190px auto}}
+@media(min-width:900px){
+ /* hero: title on the left panel, arched portrait on the right */
+ .hero{background:url(assets/kawung.svg),linear-gradient(90deg,#10251d,#1d3a2f);place-items:center start}
+ .hero .bg{left:auto;right:7vw;top:6svh;bottom:0;width:min(42vw,62svh);border-radius:999px 999px 0 0;border:2px solid var(--gold);border-bottom:0;box-shadow:0 0 0 10px #10251d,0 0 0 11px var(--gold)}
+ .hero .title{width:52vw;padding:3rem 2rem;background:none}
+ .hero h1{font-size:min(10vw,19svh)}
+ .lives{max-width:none;column-gap:6vw;padding-inline:max(6vw,calc(50% - 560px))}
+ .groom{margin-top:10rem}
+ .story .rain,.story .yes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;max-width:1100px;margin:4rem auto;padding-inline:3rem}
+ .story .rain .iris{margin:0;height:min(80svh,720px);width:100%}
+ .story .yes p{order:-1}.story .yes .round{margin:0 auto;width:min(100%,520px)}
+ .sheet{rotate:-2deg}
+ .strip{width:auto;max-width:1280px;margin:auto;padding-inline:2rem;gap:18px;translate:none}
+}

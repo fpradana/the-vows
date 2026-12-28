@@ -22,7 +22,7 @@ The bundled names, venue, date, and copy remain demo content. Replace them befor
 ## Photography
 Twelve owner-supplied images are bundled locally in `assets/photos/` as WebP files. The source filenames, dimensions, and slot mapping are documented in `assets/photos/PHOTO_SOURCES.json` and `ASSET_MANIFEST.md`. No remote image requests are required.
 
-Optional mobile-specific crop variants may be named `NN-m.webp`; the script falls back to the default `NN.webp`.
+Optional mobile-specific crop variants are listed in `config.js` as `mobileFiles:{"01":"01-m.webp"}`; the script falls back to the default file.
 
 ## Existing visual system
 - Botanical SVGs and compositions: `assets/flora/` and `flora.js`

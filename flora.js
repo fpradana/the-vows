@@ -9,4 +9,4 @@ const FLORA={
  end:[["foliage",-20,-8,70,30,20],["foliage",52,-8,70,200,20],["anggrek",-6,-4,58,80,40],["anggrek",48,-4,58,-5,40],["melati",22,-7,56,0,60],["ronce",8,4,10,0,0,"hang"],["ronce",82,4,10,0,0,"hang"]]};
 for(const box of document.querySelectorAll("[data-flora]"))for(const[n,l,t,w,r,d,c]of FLORA[box.dataset.flora]){
  const i=new Image();i.src=`assets/flora/${n}.svg`;i.alt="";i.className="f "+(c||"");i.dataset.d=d;
- i.style.cssText=`left:${l}%;${t>50?`bottom:${90-t}%`:`top:${t}%`};width:${w}%;--r:${r}deg`;box.append(i)}
+ i.style.cssText=`left:${l}%;${t>50?`bottom:${90-t}%`:`top:${t}%`};width:min(${w}%,${w*(box.dataset.flora==="open"||box.dataset.flora==="end"?6:5)}px);--r:${r}deg`;box.append(i)}
