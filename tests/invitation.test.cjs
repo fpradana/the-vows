@@ -91,7 +91,7 @@ test("editorial photo framing remains responsive at desktop, tablet and mobile",
  assert.ok(css.includes("grid-template-columns:repeat(12,minmax(0,1fr))"));
  assert.ok(css.includes("@media(min-width:760px) and (max-width:899px)"));
  assert.ok(css.includes("@media(max-width:759px)"));
- assert.ok(css.includes(".strip .ph{flex:0 1 620px"));
+ assert.match(css,/\.strip \.ph\{\s*flex:0 1 620px/);
 });
 
 test("story reveal is progressive enhancement with a no-observer fallback",()=>{
