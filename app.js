@@ -46,7 +46,7 @@ document.querySelectorAll("header,section,footer").forEach(e=>io.observe(e));
 function drift(){if(still)return;for(const s of live){const r=s.getBoundingClientRect(),q=(r.top+r.height/2-innerHeight/2)/(innerHeight+r.height);for(const f of s.querySelectorAll(".f"))f.style.translate=`0 ${(q*f.dataset.d*2).toFixed(1)}px`}}
 addEventListener("scroll",()=>requestAnimationFrame(drift),{passive:true});
 $("ics").onclick=()=>{const f=s=>new Date(s).toISOString().replace(/[-:]|\.\d{3}/g,"");
- const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TheVows//ID","BEGIN:VEVENT","UID:demo@thevows","DTSTAMP:"+f(Date.now()),"DTSTART:"+f(EVENT.start),"DTEND:"+f(EVENT.end),"SUMMARY:Pernikahan ${EVENT.bride} & ${EVENT.groom} (demo)","LOCATION:"+EVENT.venue.replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
+ const t=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TheVows//ID","BEGIN:VEVENT","UID:demo@thevows","DTSTAMP:"+f(Date.now()),"DTSTART:"+f(EVENT.start),"DTEND:"+f(EVENT.end),"SUMMARY:"+`Pernikahan ${EVENT.bride} & ${EVENT.groom} (demo)`,"LOCATION:"+EVENT.venue.replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR",""].join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/calendar"}));a.download="the-vows.ics";a.click()};
 
 $("blessing").textContent=EVENT.blessing;document.body.classList.toggle("batik",EVENT.batik);
