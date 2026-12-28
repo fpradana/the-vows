@@ -551,3 +551,167 @@ a:focus-visible,button:focus-visible{
  .hero .title::before{inset:.8rem .65rem}
  .hero .title::after{margin-top:.75rem}
 }
+
+
+/* Iterations 26–28 — visual hierarchy, contrast and reading comfort.
+   Ornament frames the content; it must never compete with the words. */
+:root{
+ --read-ink:#241d19;
+ --read-paper:#fffaf0;
+ --read-muted:#62564b;
+ --read-gold:#b18a49;
+}
+body{
+ text-rendering:optimizeLegibility;
+ -webkit-font-smoothing:antialiased;
+}
+section>h2,.gallery-head h2{
+ text-wrap:balance;
+}
+section p{
+ text-wrap:pretty;
+}
+.lives h2{
+ max-width:15ch;
+ line-height:1.02;
+}
+.lives article .name{
+ max-width:min(82%,440px);
+ padding:clamp(1rem,2.2vw,1.45rem) clamp(1rem,2.5vw,1.8rem);
+}
+.lives .name h3{
+ line-height:1.08;
+ text-wrap:balance;
+}
+.lives .name p{
+ max-width:31ch;
+ margin:.55rem auto 0;
+ line-height:1.4;
+}
+.story>h2{
+ max-width:13ch;
+ text-wrap:balance;
+}
+.story .rain>p,.story .yes>p{
+ max-width:19ch;
+ text-wrap:balance;
+ line-height:1.22;
+}
+.story .sheet>p{
+ max-width:38ch;
+ line-height:1.45;
+ text-wrap:balance;
+}
+.gallery-head h2{
+ max-width:13ch;
+ margin-inline:auto;
+ line-height:1.02;
+}
+.gallery-head>p:last-child{
+ max-width:35ch;
+ margin-inline:auto;
+ line-height:1.45;
+}
+.gallery-item figcaption{
+ z-index:2;
+ background:linear-gradient(180deg,transparent 0%,#100d0bd9 58%,#100d0bf0 100%);
+ padding:3.8rem 1rem 1rem;
+ line-height:1.24;
+ text-wrap:balance;
+}
+.carve h2{
+ max-width:10ch;
+ margin-inline:auto;
+ line-height:1.04;
+ text-wrap:balance;
+}
+.carve p{
+ max-width:27ch;
+ margin-inline:auto;
+ line-height:1.45;
+ text-wrap:pretty;
+ color:#fff5e4;
+ text-shadow:0 2px 12px #210b10aa;
+}
+#count small{
+ display:block;
+ max-width:24ch;
+ margin:.8rem auto 0;
+ line-height:1.35;
+ text-wrap:balance;
+ color:#63313a;
+}
+.day .card h2{
+ max-width:11ch;
+ margin-inline:auto;
+ line-height:1.05;
+ text-wrap:balance;
+}
+.day .card p{
+ max-width:34ch;
+ margin:1.1rem auto;
+ line-height:1.55;
+ text-wrap:pretty;
+}
+.day .card #programme{
+ line-height:1.8;
+}
+.day .card #venue{
+ color:#514438;
+}
+.hero .title{
+ max-width:100%;
+}
+.hero .title>p{
+ line-height:1.5;
+}
+.hero .title>p:not(.date){
+ color:#fffaf0;
+ text-shadow:0 2px 12px #000b;
+}
+.hero .title .date{
+ font-size:clamp(1.15rem,2.8vw,1.55rem);
+}
+.hero .title a,.hero .title button{
+ font-size:clamp(.86rem,1.5vw,1rem);
+ line-height:1.2;
+}
+@media(min-width:900px){
+ .story .rain>p,.story .yes>p{
+  max-width:17ch;
+  padding-inline:clamp(1rem,2vw,2rem);
+ }
+ .gallery-head>p:last-child{max-width:42ch}
+}
+@media(max-width:759px){
+ body{line-height:1.55}
+ section{padding-inline:1rem}
+ .hero .title{padding-inline:1.15rem}
+ .hero .title::before{inset:.65rem .45rem}
+ .hero h1{line-height:.94}
+ .hero .date{line-height:1.3}
+ .lives article .name{width:88%;max-width:88%;padding:1rem .8rem}
+ .lives .name h3{font-size:clamp(1.8rem,8vw,2.5rem)}
+ .lives .name p{font-size:1.04rem}
+ .story .rain>p,.story .yes>p{
+  max-width:18ch;
+  padding:1.2rem .9rem;
+  font-size:clamp(1.55rem,7vw,2.1rem);
+ }
+ .gallery-head{padding-inline:.7rem}
+ .gallery-head>p:last-child{font-size:1.12rem}
+ .gallery-item figcaption{
+  padding:3rem .7rem .7rem;
+  font-size:.98rem;
+  line-height:1.22;
+ }
+ .carve p{font-size:1.35rem;line-height:1.45}
+ .day .card{padding:4rem 1.15rem 2.3rem}
+ .day .card #programme{font-size:1.12rem;line-height:1.75}
+ .day .card p{font-size:1.08rem}
+}
+@media(prefers-contrast:more){
+ .hero .title::before{background:linear-gradient(135deg,#07130fee,#07130fe8),url("assets/truntum.svg") center/190px}
+ .gallery-item figcaption{background:linear-gradient(180deg,#100d0b00,#100d0bf2 55%,#100d0b}
+ .carve p{text-shadow:0 2px 14px #000}
+}
