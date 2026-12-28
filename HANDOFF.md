@@ -87,3 +87,14 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 - Runtime limitation: local Chromium launcher exists but its executable is missing. No new browser screenshot, live keyboard, visual motion, performance, Safari, or mobile-device QA claimed. Source checks do not certify creative quality.
 - Commercial scope remains blocked: actual event content, photo rights/consent, secure RSVP/token backend, real-device review. No backend or fake RSVP submissions introduced. No merge to main or deployment assumed.
 - Next: visual QA on a functioning browser, botanical/motif/material composition and promise/countdown polish based on screenshots, then CP11–14/CP15–25 acceptance gates in docs/ROADMAP.md and docs/PRD.md.
+
+
+## Iterations 18–21 — premium editorial art direction (2026-12-28)
+- Re-established the final visual tokens for forest ink, warm paper, oxblood, and muted antique gold while retaining the existing typefaces and local asset system.
+- Refined the hero as a framed invitation cover with more deliberate monogram/date hierarchy, paired CTA treatment, and responsive title spacing.
+- Strengthened the story chapter with clearer editorial hierarchy, a printed-story label, and more controlled photographic framing.
+- Reworked the promise and countdown sections as distinct ceremonial moments; refined the programme card and closing section for consistent material language.
+- Added narrow-screen typography and spacing constraints to protect the opening, programme and closing composition.
+- Added regression coverage for visual tokens, section hierarchy and mobile layout contracts.
+- Commits: `be54df9`, `404260c`.
+- Verification: source-level regression only at commit time. Do not claim a visual score improvement or browser-rendering pass without fresh screenshots at mobile, tablet and desktop sizes. Confirm the latest Pages deployment before sharing as the live review version.
