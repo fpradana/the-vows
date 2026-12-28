@@ -141,3 +141,27 @@ test("ornamental layers stay behind readable content and preserve contrast modes
  assert.match(css,/@media\(prefers-contrast:more\)/);
  assert.match(css,/\.carve p\{[\s\S]*text-shadow/);
 });
+
+test("batik textile patterns are softened behind content rather than used as raw wallpaper",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.batik \.lives\{[\s\S]*linear-gradient\(rgba\(244,240,232,\.91\)/);
+ assert.match(css,/\.batik \.story\{[\s\S]*linear-gradient\(rgba\(29,58,47,\.92\)/);
+ assert.match(css,/\.batik \.day\{[\s\S]*linear-gradient\(rgba\(112,44,56,\.91\)/);
+});
+test("story copy uses consistent high-contrast reading plaques",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.story \.rain>p,.story \.yes>p\{[\s\S]*color:#fff8eb/);
+ assert.match(css,/\.story \.rain>p::before,.story \.yes>p::before/);
+ assert.match(css,/\.story \.rain>p em,.story \.yes>p em/);
+});
+test("wedding programme and actions maintain readable contrast and touch size",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.day \.card #programme\{[\s\S]*color:#3f3329/);
+ assert.match(css,/\.day \.card #blessing\{[\s\S]*color:#5b4b3c/);
+ assert.match(css,/\.day \.card button\{[\s\S]*min-height:48px/);
+});
+test("gallery eyebrow has a single consistent ornamental divider system",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.gallery-head \.eyebrow::before,.gallery-head \.eyebrow::after/);
+ assert.match(css,/\.gallery-head h2\{[\s\S]*margin-top:\.7rem/);
+});
