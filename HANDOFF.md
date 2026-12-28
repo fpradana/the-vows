@@ -168,3 +168,12 @@ Phase 1–2 merged to main via PR #3 (`9c72b2b`); this branch must not merge wit
 - Motion implemented and frame-captured: curtain opening, plaque rise, story gold thread, closing rise; reduced-motion verified in Chromium emulation (curtains hidden, final states immediate).
 - Ordinary-photography stress fixture (temporary, not committed): composition, typography and frames carry the design without elaborate photography.
 Remaining: countdown/programme information design, commercial layer, CSS consolidation, responsive images, Safari/real-device.
+
+## Phase 3 — ceremonial experience & information design (branch `redesign/phase-3-ceremonial-information`)
+Phase 2B merged to main via PR #4 (`8013b0a`); Pages deploy triggered by merge (public crawl lagged the merge at verification time — recheck deployed CSS contains "Phase 2B"). This branch must not merge without approval.
+- Countdown: ceremonial stationery timepiece, days/hours/minutes/seconds, tabular numerals, stable layout, before/during/after/invalid states via pure `Invitation.countdownParts`, screen-reader summary updates per minute only.
+- Programme: printed order of service from `config.js` `events[]` (Akad Nikah, Resepsi), venue/address/directions (safe external link), calendar preserved, dress code/parking/guest info configurable and omitted when absent. All demo data explicitly fictional.
+- Vows: quieter motif, larger words, oval contour emphasis.
+- Opening: embossed oxblood seal with monogram releases as curtains part; repeat visits in-session open faster; reduced motion hides seal/curtains, final states immediate.
+- Stress test: real owner photographs degraded to smartphone conditions (temporary fixture, not committed) — design remains coherent; no external licensed photos were available in this environment.
+Remaining: commercial layer (Phase 4), CSS consolidation, responsive images/fonts, Safari/real-device, deployed-build verification after Pages crawl refresh.

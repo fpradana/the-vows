@@ -4,6 +4,14 @@ brideParents:"Putri Bapak Surya dan Ibu Ratna",groomParents:"Putra Bapak Hendra 
 start:"2027-06-19T09:00:00+07:00",end:"2027-06-19T14:00:00+07:00",
 programme:["Akad / pemberkatan 09.00 WIB","Resepsi 11.00–14.00 WIB","Busana: formal, nuansa hangat"],
 venue:"Gedung Contoh (lokasi fiktif), Jakarta",guest:"Tamu Undangan",
+address:"Jl. Contoh Raya No. 19, Jakarta Selatan (alamat fiktif untuk demo)",
+mapsUrl:"https://www.google.com/maps/search/?api=1&query=Jakarta",
+dressCode:"Formal · nuansa hangat (hindari putih & hijau tua)",
+parking:"Area parkir tersedia di basement gedung (demo).",
+guestInfo:"Mohon tiba 30 menit sebelum akad. Undangan berlaku untuk 2 orang (demo).",
+events:[
+ {name:"Akad Nikah",start:"2027-06-19T09:00:00+07:00",end:"2027-06-19T10:30:00+07:00",note:"Prosesi akad & doa bersama keluarga"},
+ {name:"Resepsi",start:"2027-06-19T11:00:00+07:00",end:"2027-06-19T14:00:00+07:00",note:"Ramah tamah & jamuan untuk seluruh tamu"}],
 blessing:"Mohon doa restu untuk langkah baru kami.",batik:true,
 vow:"Saling menjaga, saling mendengar, dan selalu pulang ke satu rumah.",
 // Crop focus per photo slot: [mobile, desktop]

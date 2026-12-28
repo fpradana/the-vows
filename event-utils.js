@@ -19,6 +19,18 @@ const Invitation = (() => {
   const enc=new TextEncoder();
   return lines.map(line=>{let out="",chunk="",bytes=0;for(const ch of line){const n=enc.encode(ch).length;if(bytes+n>75){out+=chunk+"\r\n";chunk=" ";bytes=1}chunk+=ch;bytes+=n}return out+chunk}).join("\r\n")+"\r\n";
  };
- return {cleanName,displayNames,monogram,dateKey,dateLabel,calendar};
+ const countdownParts=(start,end,now=Date.now())=>{
+  const s=+new Date(start),en=+new Date(end);
+  if(!Number.isFinite(s)||!Number.isFinite(en))return{state:"invalid",days:0,hours:0,minutes:0,seconds:0};
+  if(now>=en)return{state:"after",days:0,hours:0,minutes:0,seconds:0};
+  if(now>=s)return{state:"during",days:0,hours:0,minutes:0,seconds:0};
+  let left=Math.floor((s-now)/1000);
+  const days=Math.floor(left/86400);left%=86400;
+  const hours=Math.floor(left/3600);left%=3600;
+  const minutes=Math.floor(left/60),seconds=left%60;
+  return{state:"before",days,hours,minutes,seconds};
+ };
+ const timeLabel=(value,zone)=>new Intl.DateTimeFormat("id-ID",{timeZone:zone,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(value)).replace(":",".");
+ return {cleanName,displayNames,monogram,dateKey,dateLabel,calendar,countdownParts,timeLabel};
 })();
 if(typeof module!=="undefined")module.exports=Invitation;
