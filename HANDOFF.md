@@ -30,3 +30,27 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 - Added a tablet/desktop-only constraint for the hero orchid (`.hero .f:nth-child(3)`) at viewport widths >=760px: moved it farther left/up and capped its width at 210px to keep it clear of the centered A&R monogram.
 - Commit: `8271d62d02296eb39ac471d1b9f364c63ccc726a`.
 - Verification limitation: GitHub source diff was inspected, but no browser screenshot/render verification was available in this pass. Recheck 768x1024, 1024x768 and 1440x900 before treating the overlap as visually resolved. No other visual, motion, performance or deployment claims are made.
+
+
+## Continued work (2026-12-28)
+
+### Iteration 03 — stable botanical targeting
+- `flora.js` now assigns species classes (`f-anggrek`, `f-melati`, etc.) to decorative image layers.
+- Removed the fragile hero orchid `:nth-child(3)` positioning rules.
+- Anchored `.hero .f-anggrek` to the upper-left decorative edge with a capped width at tablet and desktop sizes, independent of flora node insertion order.
+- Commits: `f7e385a` and `93a6797`.
+
+### Iteration 04 — reduced motion
+- Expanded `prefers-reduced-motion: reduce` to disable transitions as well as animations, smooth scrolling, gallery reveal movement, hover transforms, parallax transforms and SVG stroke-draw transitions.
+- Ensured gallery images and floral elements remain visible in reduced-motion mode.
+- Commit: `854fec5`.
+
+### Iteration 05 — countdown lifecycle
+- Replaced countdown `innerHTML` updates with DOM text nodes.
+- Countdown interval is now created only while the event is in the future and is cleared once the event begins.
+- Commit: `8c350ed`.
+
+### Verification status
+- GitHub source edits and commit history inspected.
+- No browser runtime, screenshot, cross-viewport, accessibility-tree, Lighthouse or Vercel deployment verification was available in this pass.
+- Do not mark the orchid overlap, reduced-motion behavior, or countdown runtime as visually/browser-QA passed until those checks are run.
