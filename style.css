@@ -827,3 +827,65 @@ section p{
  .gallery-head .eyebrow{font-size:.76rem;letter-spacing:.16em}
  .day .card #programme{font-size:1.08rem}
 }
+
+
+/* Iterations 32–34 — responsive ornament balance and final reading safeguards. */
+.lives>.flora,.story>.flora,.promise>.flora,.when>.flora,.day>.flora,footer>.flora{
+ filter:saturate(.82);
+}
+.lives>.flora{opacity:.82}
+.story>.flora{opacity:.74}
+.promise>.flora{opacity:.78}
+.when>.flora{opacity:.72}
+.day>.flora{opacity:.78}
+footer>.flora{opacity:.82}
+.hero .flora{filter:saturate(.92)}
+.hero .title .demo-note{
+ display:inline-block;
+ max-width:34ch;
+ margin:1rem auto 0;
+ padding:.35rem .75rem;
+ border:1px solid #c6a86a77;
+ background:#10251dcc;
+ color:#fff8eb;
+ font-size:.88rem;
+ line-height:1.35;
+}
+.lives .name{
+ max-width:min(82%,440px);
+}
+.lives .name p{
+ font-size:clamp(1rem,1.8vw,1.12rem);
+}
+.gallery-item figcaption{
+ font-size:clamp(1rem,1.4vw,1.18rem);
+}
+.day .card #programme{
+ font-size:clamp(1.12rem,2.2vw,1.28rem);
+}
+@media(max-width:759px){
+ .lives>.flora{opacity:.58}
+ .story>.flora{opacity:.5}
+ .promise>.flora{opacity:.58}
+ .when>.flora{opacity:.52}
+ .day>.flora{opacity:.56}
+ footer>.flora{opacity:.62}
+ .hero .flora{opacity:.78}
+ .hero .title .demo-note{
+  max-width:29ch;
+  font-size:.9rem;
+  padding:.45rem .7rem;
+ }
+ .lives .name p{font-size:1rem;line-height:1.42}
+ .gallery-item figcaption{
+  font-size:1rem;
+  line-height:1.28;
+  padding:3rem .72rem .75rem;
+ }
+ .day .card #programme{font-size:1.08rem;line-height:1.72}
+}
+@media(min-width:760px) and (max-width:899px){
+ .lives>.flora,.story>.flora,.promise>.flora,.when>.flora,.day>.flora,footer>.flora{
+  opacity:.68;
+ }
+}
