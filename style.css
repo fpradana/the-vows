@@ -1465,3 +1465,13 @@ main>footer>div:last-child{max-width:680px;padding:3rem 1rem 1rem;background:non
 main>footer .closing-names{margin:.7rem 0;font-size:clamp(2rem,7vw,3.8rem)}
 main>footer a{margin-top:1.2rem;min-height:44px}
 @media(max-width:759px){.story .rain>p,.story .yes>p{margin:1.6rem auto 2rem;width:calc(100% - 3rem)}.gallery-head{margin-bottom:2rem}.gallery-item:nth-child(2){translate:none}}
+
+/* Phase 4E — restrained sequential reveals, accessible final states. */
+@media(prefers-reduced-motion:no-preference){
+ .story .seen .beat,.story.seen .beat{animation:chapterInk .65s ease-out both}
+ @keyframes chapterInk{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
+ .gallery-item{transition-duration:.65s,.8s,.4s}
+ .gallery.seen .gallery-item:nth-child(6){transition-delay:.38s}
+}
+@media(prefers-reduced-motion:reduce){.hero .title,.hero h1 span,main>footer .closing-photo{opacity:1;translate:none;transform:none;clip-path:none}.gallery-item,.gallery.seen .gallery-item:nth-child(n){translate:none;transition:none}.seen .beat::after{scale:1}}
+@media(max-width:380px){.count-units{gap:.1rem}.unit{min-width:0;flex:1}.unit span{font-size:clamp(2rem,10vw,2.8rem)}.unit small{letter-spacing:.12em}.count-units i{font-size:1.5rem}.response-card,.wish-form,.gift-card{padding-inline:1.15rem}.hero h1 span{overflow-wrap:anywhere}}
