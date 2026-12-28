@@ -138,3 +138,14 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 - Regression coverage added for motif restraint, story plaque contrast, mobile floral opacity and text sizing.
 - Commits: `d13039a`, `509ea91`, `9ac53d5`, `1f98679`.
 - No screenshot/browser visual acceptance has been performed in this pass. Continue to hold the visual score until actual 390px, 768px and 1440px screenshots are reviewed.
+
+## Phase 0 — critical visual defect remediation (branch `redesign/phase-0-visual-defects`)
+Base: `ce3bf7d` on `main` (main not modified, branch not merged).
+Fixed, without changing stack, identity, photography or functionality:
+- Story sheet caption: dark-on-dark 1.24:1 replaced with the shared leaf reading plaque (ivory on leaf, 12.9:1 measured in Chromium).
+- Gallery rebuilt portrait-first (3:4 tiles, 16:9 feature tile photo 10, 21:9 closing frame on ≥760px, 16:9 on mobile); captions moved below photographs onto ivory; obsolete aspect-ratio/grid-auto-rows conflicts and proven-dead selectors (`.band`, `.side`, `.t/.bl/.br`, `footer .bg`, `footer>.t`, `.card .in`) removed.
+- Hero mobile: photograph 56svh with faces clear, title plaque as bottom sheet overlapping 40px, solid forest reading surface, no truntum behind names. Tablet: split plaque/arch composition. Desktop composition preserved.
+- CTA hierarchy: primary Buka Undangan (52px), subordinate Bagikan Undangan (48px), demo notice as quiet borderless label. Long names (Anindya Prameswari & Muhammad Rizky Ramadhan) verified no overflow at 360/390/768/1440.
+- Gallery eyebrow darkened to #7a5a22 (AA on ivory).
+QA: `node --test tests/invitation.test.cjs tests/phase0.test.cjs` = 32/32 pass. `CHROME_BIN=<chrome> node scripts/visual-qa.mjs` renders 360/390/768/1440 in Chromium and checks overflow, tile/caption geometry, caption contrast, hero photo share, CTA overlap/targets, 12 photos, long names — all pass; screenshots written to `qa-screenshots/` (not committed).
+Remaining (out of Phase 0 scope): countdown/programme/closing underbuilt, no RSVP/map/gifts/wishes, motif hierarchy across sections, CSS consolidation, responsive images/fonts, Safari/real-device QA.
