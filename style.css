@@ -34,7 +34,6 @@ article{position:relative;max-width:560px;margin:3rem auto 0;--q:calc(1 - var(--
 .lives{padding-top:14rem}article,.lives h2{z-index:3}.batik .lives{background:url(assets/truntum.svg) #f4f0e8}.lives h2{background:#f4f0e8;padding:.6rem 1.4rem;border-radius:50%/40%}
 .story{background:var(--leaf)}.batik .story{background:url(assets/kawung.svg) var(--leaf)}.story p,.story h2{position:relative;background:var(--leaf);width:fit-content;margin-inline:auto;padding:1rem 1.5rem}
 .batik .day{background:url(assets/truntum.svg) var(--ox)}.card{position:relative;z-index:1;padding-top:11rem;border-radius:8px}.day>.flora{z-index:3;bottom:-60px;width:40%;max-width:330px;translate:0 calc((1 - var(--p,1))*80px)}.day{padding-bottom:9rem}
-body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#12291f)}
 @media(prefers-reduced-motion:reduce){.flora{translate:none!important}}
 /* Session 04 */
 .flora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}.hero .flora{z-index:5}
@@ -50,7 +49,7 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
 [data-draw]{position:relative;display:grid;place-content:center;width:min(94vw,500px);aspect-ratio:4/5;margin:auto;padding:18%}[data-draw] svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 [data-draw] path{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3s ease-in-out}.seen [data-draw] path{stroke-dashoffset:0}.seen [data-draw] path+path{transition-delay:.4s}.seen [data-draw] path+path+path{transition-delay:.8s}
 [data-draw]>:not(svg){position:relative}.carve h2{font-size:clamp(2.4rem,10vw,4rem);color:#f1dca6}.carve p{font:italic 1.6rem/1.35 C;margin-top:1.5rem}
-.when{background:url(assets/truntum.svg) #f4f0e8;color:var(--ink)}body:not(.batik) .when{background:#f4f0e8}.medal{background:radial-gradient(closest-side,#fffaf0 75%,transparent 100%)}
+.when{background:url(assets/truntum.svg) #f4f0e8;color:var(--ink)}.medal{background:radial-gradient(closest-side,#fffaf0 75%,transparent 100%)}
 .card{padding-top:4rem;background:linear-gradient(115deg,#fffdf6,#f6ecd6 45%,#fffaf0);border:3px solid var(--gold);box-shadow:inset 0 0 0 8px #fffaf0,inset 0 0 0 9px var(--gold),inset 2px 2px 14px 9px #a8894433,0 30px 60px #0007}
 .card h2,#count{background:linear-gradient(100deg,#7a5a22,#d9bc72 40%,#8a672a 60%,#c6a86a);-webkit-background-clip:text;background-clip:text;color:transparent}#count small{color:var(--ox)}
 .card p+p{border-top:3px double var(--gold);padding-top:1rem}.day{padding-bottom:11rem}
@@ -100,8 +99,7 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
 .title a,.title button{margin:.8rem .5rem 0}
 .gallery-grid{grid-template-areas:"a a b" "c d b" "f e e"}
 .gallery-item:nth-child(n){grid-column:auto;grid-row:auto}
-.gallery-item:nth-child(1){grid-area:a}.gallery-item:nth-child(2){grid-area:b}.gallery-item:nth-child(3){grid-area:c}
-.gallery-item:nth-child(4){grid-area:e}.gallery-item:nth-child(5){grid-area:d}.gallery-item:nth-child(6){grid-area:f}
+.gallery-item:nth-child(4){grid-area:e}.gallery-item:nth-child(5){grid-area:d}
 @media(min-width:900px){
  /* hero: title on the left panel, arched portrait on the right */
  .hero{background:url(assets/kawung.svg),linear-gradient(90deg,#10251d,#1d3a2f);place-items:center start}
@@ -287,10 +285,6 @@ a:focus-visible,button:focus-visible{
  gap:clamp(10px,1.4vw,18px);
 }
 .gallery-item:nth-child(n){grid-column:auto;grid-row:auto;min-height:0}
-.gallery-item:nth-child(1){grid-area:a}
-.gallery-item:nth-child(2){grid-area:b}
-.gallery-item:nth-child(3){grid-area:c}
-.gallery-item:nth-child(4){grid-area:d}
 .gallery-item:nth-child(5){grid-area:f}
 .gallery-item:nth-child(6){grid-area:e}
 .gallery-item{border-width:7px;box-shadow:0 16px 38px #2a1c1429}
@@ -646,9 +640,6 @@ section p{
 }
 .day .card #programme{
  line-height:1.8;
-}
-.day .card #venue{
- color:#514438;
 }
 .hero .title{
  max-width:100%;
@@ -1475,3 +1466,31 @@ main>footer a{margin-top:1.2rem;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.hero .title,.hero h1 span,main>footer .closing-photo{opacity:1;translate:none;transform:none;clip-path:none}.gallery-item,.gallery.seen .gallery-item:nth-child(n){translate:none;transition:none}.seen .beat::after{scale:1}}
 @media(max-width:380px){.count-units{gap:.1rem}.unit{min-width:0;flex:1}.unit span{font-size:clamp(2rem,10vw,2.8rem)}.unit small{letter-spacing:.12em}.count-units i{font-size:1.5rem}.response-card,.wish-form,.gift-card{padding-inline:1.15rem}.hero h1 span{overflow-wrap:anywhere}}
+
+/* Phase 4G-4H — premium polish iterations 03-06. */
+/* 03 Story: ghost chapter numerals, editorial caption band. */
+.story .rain,.story .sheet,.story .yes{position:relative}
+.story .beat{font-size:.82rem}
+.story .rain>p,.story .yes>p{border-radius:2px 18px 2px 18px;
+ box-shadow:0 18px 40px #0006,inset 0 1px #c6a86a55}
+/* 04 Gallery: printed inner frame + numbered captions. */
+.gallery-item{counter-increment:print}
+.gallery-grid{counter-reset:print}
+.gallery-item figcaption::before{content:counter(print,decimal-leading-zero) " · ";
+ color:#7a5a22;font-weight:600;letter-spacing:.08em}
+.gallery-item img{outline:1px solid #c6a86a66;outline-offset:-9px}
+/* 05 Commercial: visible focus, checked choice seal. */
+.response-card .choice:has(input:checked)::after{content:"✦";margin-left:auto;color:#702c38}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ outline:3px solid #b18a49;outline-offset:3px}
+/* 06 Motion signatures: countdown units rise in sequence, programme
+   events ink in, response card settles. Reduced motion neutralises. */
+@media(prefers-reduced-motion:no-preference){
+ .when.seen .unit{animation:unitRise .8s cubic-bezier(.2,.8,.2,1) both}
+ .when.seen .unit:nth-child(3){animation-delay:.12s}
+ .when.seen .unit:nth-child(5){animation-delay:.24s}
+ .when.seen .unit:nth-child(7){animation-delay:.36s}
+ @keyframes unitRise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+ .day.seen .event{animation:chapterInk .9s ease-out both}
+ .day.seen .event:nth-of-type(2){animation-delay:.25s}
+}
