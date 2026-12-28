@@ -27,3 +27,12 @@ The Session 04 motion system is retained and now includes the owner-supplied pho
 - No scroll hijacking or external animation library.
 - Existing IntersectionObserver controls visible section state.
 - Verify on physical devices; current browser and performance validation remains outstanding.
+
+## Phase 1–2 motion direction
+Curtains part once (2.4s), names reveal once, botanicals bloom once per
+section, photographs develop sepia-to-clear, flora parallax only.
+Arch frames settle with a slow scale; gallery prints rise with a small
+stagger and the offset middle column keeps its 34px displacement.
+Nothing loops, nothing hijacks scroll, nothing delays names/date/CTA.
+Reduced motion: all final states immediate (verified in CSS rules;
+Safari/real-device motion QA still outstanding).

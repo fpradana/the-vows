@@ -149,3 +149,12 @@ Fixed, without changing stack, identity, photography or functionality:
 - Gallery eyebrow darkened to #7a5a22 (AA on ivory).
 QA: `node --test tests/invitation.test.cjs tests/phase0.test.cjs` = 32/32 pass. `CHROME_BIN=<chrome> node scripts/visual-qa.mjs` renders 360/390/768/1440 in Chromium and checks overflow, tile/caption geometry, caption contrast, hero photo share, CTA overlap/targets, 12 photos, long names — all pass; screenshots written to `qa-screenshots/` (not committed).
 Remaining (out of Phase 0 scope): countdown/programme/closing underbuilt, no RSVP/map/gifts/wishes, motif hierarchy across sections, CSS consolidation, responsive images/fonts, Safari/real-device QA.
+
+## Phase 1–2 — master art direction & premium visual redesign (branch `redesign/phase-1-2-art-direction`)
+Phase 0 accepted by owner, merged to `main` via PR #2 (merge `df86bd6`); this branch starts there and must not merge without approval.
+Direction locked in root `ART_DIRECTION.md` ("Arched Garden Invitation"); `docs/ART_DIRECTION.md` marked superseded.
+Iterations, each rendered in Chromium and inspected before continuing:
+1. Hero signature: arched photograph + arch-topped overlapping plaque (mobile), twin-arch split (tablet), calmer large-scale kawung material + oxblood offset depth (desktop). Couple editorial spread with chapter eyebrow, unified frame language.
+2. Story chapters with beat labels and arch opening; gallery album with offset middle column, printed captions, veiled truntum field; promise/countdown motif fields calmed to material scale.
+3. Closing finale: arched closing photograph + names (was black void); countdown chapter label; programme heading solid dark gold for contrast.
+QA: unit tests + `scripts/visual-qa.mjs` at 360/390/768/1440 (see Phase 0 entry). Safari, real devices, RSVP/commercial features, responsive images/fonts remain outstanding.
