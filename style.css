@@ -712,6 +712,6 @@ section p{
 }
 @media(prefers-contrast:more){
  .hero .title::before{background:linear-gradient(135deg,#07130fee,#07130fe8),url("assets/truntum.svg") center/190px}
- .gallery-item figcaption{background:linear-gradient(180deg,#100d0b00,#100d0bf2 55%,#100d0b}
+ .gallery-item figcaption{background:linear-gradient(180deg,#100d0b00,#100d0bf2 55%,#100d0b)}
  .carve p{text-shadow:0 2px 14px #000}
 }
