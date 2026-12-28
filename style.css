@@ -137,3 +137,9 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
  .hero .f:nth-child(8){right:-9%!important;bottom:auto!important;top:46%!important;width:min(20%,240px)!important}
 }
 @media(min-width:900px){.title a,.title button{background:#10251d}}
+
+
+/* Iteration 02 — keep the hero orchid clear of the A&R monogram on tablet and desktop */
+@media(min-width:760px){
+ .hero .f:nth-child(3){left:-20%!important;top:-24%!important;width:min(24%,210px)!important;max-width:210px}
+}
