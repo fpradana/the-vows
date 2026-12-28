@@ -32,8 +32,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html style.css app.js config.js event-utils.js flora.js _site/
+          cp index.html style.css app.js config.js event-utils.js flora.js engine.js _site/
           cp -R assets fonts _site/
+          printf '{"sha":"%s"}\n' "$GITHUB_SHA" > _site/version.json
+          test -s _site/engine.js
           test -s _site/index.html
           test -s _site/assets/photos/01.webp
           test -s _site/assets/photos/13.webp
