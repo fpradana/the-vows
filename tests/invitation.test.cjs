@@ -119,3 +119,25 @@ test("hero cover keeps its layered invitation frame and legible paired actions",
  assert.match(css,/\.hero \.title button\{[\s\S]*#10251dce/);
  assert.match(css,/@media\(max-width:759px\)/);
 });
+
+test("reading hierarchy constrains long copy and balances display headings",()=>{
+ const css=read("style.css");
+ assert.match(css,/text-wrap:balance/);
+ assert.match(css,/text-wrap:pretty/);
+ assert.match(css,/\.story \.rain>p,.story \.yes>p/);
+ assert.match(css,/\.day \.card #programme/);
+ assert.match(css,/@media\(max-width:759px\)/);
+});
+test("photograph captions remain legible over bright and dark image areas",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.gallery-item figcaption\{[\s\S]*background:linear-gradient/);
+ assert.match(css,/\.gallery-item figcaption\{[\s\S]*line-height:1\.24/);
+ assert.match(css,/\.gallery-item figcaption\{[\s\S]*text-wrap:balance/);
+});
+test("ornamental layers stay behind readable content and preserve contrast modes",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.gallery\{[\s\S]*isolation:isolate/);
+ assert.match(css,/\.gallery-grid\{[\s\S]*z-index:2/);
+ assert.match(css,/@media\(prefers-contrast:more\)/);
+ assert.match(css,/\.carve p\{[\s\S]*text-shadow/);
+});
