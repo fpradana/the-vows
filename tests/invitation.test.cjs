@@ -39,7 +39,7 @@ test("all twelve configured photos exist and are genuine WebP",()=>{
 });
 test("static photo URLs match configured slots and lazy-load offscreen assets",()=>{
  const entries=[...html.matchAll(/data-photo="(\d+)"[^>]*>\s*<img\s+([^>]+)/g)];
- assert.equal(entries.length,16);
+ assert.equal(entries.length,12);
  for(const [,slot,attrs] of entries){
   assert.ok(attrs.includes("assets/photos/"+event.photoFiles[slot]));
   if(slot==="01")assert.match(attrs,/fetchpriority="high"/);
@@ -70,4 +70,26 @@ test("public metadata has no contradictory noindex directive",()=>{
  assert.match(html,/property="og:title"/);
  assert.match(html,/property="og:description"/);
  assert.match(html,/name="twitter:card"/);
+});
+
+test("each bundled photograph appears once across the complete invitation",()=>{
+ const slots=[...html.matchAll(/data-photo="(\\d+)"/g)].map(match=>match[1]);
+ assert.equal(slots.length,12);
+ assert.equal(new Set(slots).size,12);
+ assert.deepEqual([...slots].sort(),Object.keys(event.photoFiles).sort());
+});
+test("story and gallery use separate photographic chapters",()=>{
+ const story=html.split('<section class="story">')[1].split('<section class="gallery"')[0];
+ const gallery=html.split('<section class="gallery"')[1].split('<section class="promise"')[0];
+ const storySlots=[...story.matchAll(/data-photo="(\\d+)"/g)].map(m=>m[1]);
+ const gallerySlots=[...gallery.matchAll(/data-photo="(\\d+)"/g)].map(m=>m[1]);
+ assert.equal(new Set([...storySlots,...gallerySlots]).size,storySlots.length+gallerySlots.length);
+ assert.deepEqual(gallerySlots,["08","09","11","10","12","13"]);
+});
+test("editorial photo framing remains responsive at desktop, tablet and mobile",()=>{
+ const css=read("style.css");
+ assert.match(css,/grid-template-columns:repeat\\(12,minmax\\(0,1fr\\)\\)/);
+ assert.match(css,/@media\\(min-width:760px\\) and \\(max-width:899px\\)/);
+ assert.match(css,/@media\\(max-width:759px\\)/);
+ assert.match(css,/\.strip \.ph\\{flex:0 1 620px/);
 });
