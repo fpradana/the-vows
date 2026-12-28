@@ -490,3 +490,64 @@ a:focus-visible,button:focus-visible{
 @media(prefers-reduced-motion:reduce){
  .gallery-item{opacity:1;translate:none}
 }
+
+
+/* Iteration 25 — invitation-cover detailing, not a global redesign */
+.hero .title{
+ isolation:isolate;
+}
+.hero .title::before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:1rem clamp(.8rem,3vw,2.5rem);
+ border:1px solid #c6a86a99;
+ outline:1px solid #c6a86a55;
+ outline-offset:6px;
+ background:
+   linear-gradient(135deg,#10251dce,#10251d66 55%,#10251dce),
+   url("assets/truntum.svg") center/190px;
+ box-shadow:0 18px 55px #0004,inset 0 0 0 7px #c6a86a12;
+ pointer-events:none;
+}
+.hero .title::after{
+ content:"✦  ❧  ✦";
+ position:relative;
+ display:block;
+ color:#e1c786;
+ letter-spacing:.55em;
+ font-size:1rem;
+ margin:1.1rem auto 0;
+}
+.hero .mono{
+ filter:drop-shadow(0 5px 12px #0008);
+}
+.hero h1{
+ text-shadow:0 5px 24px #0009;
+}
+.hero .date{
+ color:#f0dfbd;
+ text-shadow:0 2px 10px #0009;
+}
+.hero .title a{
+ background:linear-gradient(135deg,#d9bd7b,#a98748);
+ color:#241b13;
+ box-shadow:0 5px 18px #0004,inset 0 1px #fff8;
+}
+.hero .title button{
+ background:#10251dce;
+ color:#fffaf0;
+ box-shadow:0 5px 18px #0004;
+}
+.hero .title a:hover,.hero .title button:hover{
+ background:#f1dca6;
+ color:#241b13;
+}
+@media(min-width:900px){
+ .hero .title::before{inset:1.2rem 1.8rem}
+ .hero .title::after{text-align:left;margin-left:0}
+}
+@media(max-width:759px){
+ .hero .title::before{inset:.8rem .65rem}
+ .hero .title::after{margin-top:.75rem}
+}
