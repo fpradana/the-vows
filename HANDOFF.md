@@ -19,3 +19,71 @@
 - No GSAP; existing motion uses CSS and browser APIs.
 - Names, family details, event time, venue, guest greeting, blessing, and vow remain demo values in `config.js` and must be replaced before publishing.
 - Gallery captions are editorial placeholders and should be reviewed against the actual event.
+
+## Visual repair (2026-12-28, branch `visual-repair`)
+Fixed: oversized blooms on wide screens, desktop/tablet hero, story and gallery layout, squeezed frame text, clipped flora SVGs, 404 probes. Redrew kenanga, leaf sprays, tuberose and jasmine garland in `art.py` (run `python3 art.py` to regenerate).
+Checked in Chrome at 1440x900, 1920x1080, 1024x768, 768x1024, 390x844, 375x812, 430x932: no horizontal overflow or console errors on the full-scroll run. Reduced motion, calendar download and share-link copy checked at 1024, 768 and 390.
+Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern is flat on desktop; photos are not resized per viewport; anggrek, melati and fern drawings only gained shading/framing; Safari, real devices, performance metrics and the Vercel deployment are unverified.
+
+
+## Iteration 02 (2026-12-28)
+- Added a tablet/desktop-only constraint for the hero orchid (`.hero .f:nth-child(3)`) at viewport widths >=760px: moved it farther left/up and capped its width at 210px to keep it clear of the centered A&R monogram.
+- Commit: `8271d62d02296eb39ac471d1b9f364c63ccc726a`.
+- Verification limitation: GitHub source diff was inspected, but no browser screenshot/render verification was available in this pass. Recheck 768x1024, 1024x768 and 1440x900 before treating the overlap as visually resolved. No other visual, motion, performance or deployment claims are made.
+
+
+## Continued work (2026-12-28)
+
+### Iteration 03 — stable botanical targeting
+- `flora.js` now assigns species classes (`f-anggrek`, `f-melati`, etc.) to decorative image layers.
+- Removed the fragile hero orchid `:nth-child(3)` positioning rules.
+- Anchored `.hero .f-anggrek` to the upper-left decorative edge with a capped width at tablet and desktop sizes, independent of flora node insertion order.
+- Commits: `f7e385a` and `93a6797`.
+
+### Iteration 04 — reduced motion
+- Expanded `prefers-reduced-motion: reduce` to disable transitions as well as animations, smooth scrolling, gallery reveal movement, hover transforms, parallax transforms and SVG stroke-draw transitions.
+- Ensured gallery images and floral elements remain visible in reduced-motion mode.
+- Commit: `854fec5`.
+
+### Iteration 05 — countdown lifecycle
+- Replaced countdown `innerHTML` updates with DOM text nodes.
+- Countdown interval is now created only while the event is in the future and is cleared once the event begins.
+- Commit: `8c350ed`.
+
+### Verification status
+- GitHub source edits and commit history inspected.
+- No browser runtime, screenshot, cross-viewport, accessibility-tree, Lighthouse or Vercel deployment verification was available in this pass.
+- Do not mark the orchid overlap, reduced-motion behavior, or countdown runtime as visually/browser-QA passed until those checks are run.
+
+
+## Continued work — iterations 06–08 (2026-12-28)
+
+### Iteration 06 — semantic navigation and event date
+- Added a keyboard-accessible skip link to the invitation content.
+- Added a semantic `main` landmark target and a machine-readable `time[datetime]` for the displayed wedding date.
+- Added explicit accessible labels and button types to share and calendar actions.
+- Commit: `762310e`.
+
+### Iteration 07 — tablet and keyboard layout
+- Added a visible-on-focus skip link and stronger focus indicators for links/buttons.
+- Enforced 44px minimum button height.
+- Added a tablet-specific hero composition for 760–899px rather than letting tablet inherit the narrow phone layout or the 900px desktop layout.
+- Rebalanced the gallery grid at tablet widths and made mobile gallery row sizing fluid.
+- Commit: `4e0d206`.
+
+### Iteration 08 — initial loading
+- Prioritized the hero image with eager loading and high fetch priority.
+- Added `font-display: swap` to local font faces to avoid invisible text during font loading.
+- Commits: `4994804` and `5a3fd10`.
+
+### Verification caveat
+- Changes are source-level edits only. No live browser screenshot, keyboard traversal, Lighthouse/Core Web Vitals, network waterfall, Safari or physical-device verification was performed in this pass. Do not treat these as runtime QA passes.
+
+## Iterations 09–11 — guest configuration, photo loading and regression (2026-12-28)
+- The branch continued from `2b4dd463`; retained Nusantara Romantic Couture, original assets and visual choreography.
+- Iteration 09: configurable display names, monogram, timezone-formatted hero date and programme, whitespace-safe guest name; explicit fictional demo notice and live status for sharing. Calendar export validates dates, escapes text, folds RFC 5545 lines and uses an event-specific stable UID.
+- Iteration 10: real local WebP URLs in static markup, native lazy-loading below the fold (including configured gallery slots), optional mobile crop variants with fallback, meaningful static image alt text, accessible main target, visible gallery without JS. Hero image keeps high fetch priority. Disabled batik pattern respected on desktop hero.
+- Iteration 11: added eight Node regression tests, all PASS locally; `node --check` passes for config, app and helper; all twelve WebP files verified readable with Pillow. Actual HTML/CSS/JS and all referenced source assets retrieved from GitHub.
+- Runtime limitation: local Chromium launcher exists but its executable is missing. No new browser screenshot, live keyboard, visual motion, performance, Safari, or mobile-device QA claimed. Source checks do not certify creative quality.
+- Commercial scope remains blocked: actual event content, photo rights/consent, secure RSVP/token backend, real-device review. No backend or fake RSVP submissions introduced. No merge to main or deployment assumed.
+- Next: visual QA on a functioning browser, botanical/motif/material composition and promise/countdown polish based on screenshots, then CP11–14/CP15–25 acceptance gates in docs/ROADMAP.md and docs/PRD.md.

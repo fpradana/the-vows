@@ -1,0 +1,54 @@
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const root=path.resolve(__dirname,".."),read=f=>fs.readFileSync(path.join(root,f),"utf8"),U=require("../event-utils.js");
+const event=vm.runInNewContext(read("config.js")+"\nEVENT");
+const html=read("index.html");
+test("demo config date uses event timezone, not guest device timezone",()=>{
+ assert.equal(U.dateKey("2027-06-18T18:00:00Z","Asia/Jakarta"),"2027-06-19");
+ assert.match(U.dateLabel(event.start,event.timeZone),/19 Juni 2027/);
+});
+test("guest names are trimmed, bounded and use fallback for empty guest",()=>{
+ assert.equal(U.cleanName("   ","Tamu"),"Tamu");
+ assert.equal(U.cleanName("  Nama Tamu  "),"Nama Tamu");
+ assert.equal(U.cleanName("a".repeat(100)).length,80);
+});
+test("monogram and display names derive from event configuration",()=>{
+ assert.deepEqual(U.displayNames({bride:"Siti Aminah",groom:"Rizky Putra"}),["Siti","Rizky"]);
+ assert.equal(U.monogram({bride:"Siti Aminah",groom:"Rizky Putra"}),"S&R");
+ assert.equal(U.monogram(event),"A&R");
+});
+test("calendar timezone, escaping, RFC physical line length and deterministic UID",()=>{
+ const calendar=U.calendar({...event,venue:"Gedung, Jakarta; lantai 2\nRuang A",bride:"É".repeat(100)},0);
+ assert.match(calendar,/DTSTART:20270619T020000Z/);
+ assert.match(calendar,/DTEND:20270619T070000Z/);
+ assert.match(calendar,/LOCATION:Gedung\\, Jakarta\\; lantai 2\\nRuang A/);
+ assert.match(calendar,/DTSTAMP:19700101T000000Z/);
+ assert.ok(calendar.split("\r\n").every(line=>Buffer.byteLength(line)<=75));
+ assert.equal(U.calendar(event,0).match(/UID:.+/)[0],U.calendar(event,1000).match(/UID:.+/)[0]);
+});
+test("calendar refuses invalid or reversed dates",()=>{
+ assert.throws(()=>U.calendar({...event,start:"invalid"}),RangeError);
+ assert.throws(()=>U.calendar({...event,end:event.start}),RangeError);
+});
+test("all twelve configured photos exist and are genuine WebP",()=>{
+ assert.equal(Object.keys(event.photoFiles).length,12);
+ for(const [slot,file] of Object.entries(event.photoFiles)){
+  const data=fs.readFileSync(path.join(root,"assets/photos",file));
+  assert.equal(data.toString("ascii",0,4),"RIFF",slot);
+  assert.equal(data.toString("ascii",8,12),"WEBP",slot);
+ }
+});
+test("static photo URLs match configured slots and lazy-load offscreen assets",()=>{
+ const entries=[...html.matchAll(/data-photo="(\d+)"[^>]*>\s*<img\s+([^>]+)/g)];
+ assert.equal(entries.length,16);
+ for(const [,slot,attrs] of entries){
+  assert.ok(attrs.includes("assets/photos/"+event.photoFiles[slot]));
+  if(slot==="01")assert.match(attrs,/fetchpriority="high"/);
+  else assert.match(attrs,/loading="lazy"/);
+ }
+});
+test("keyboard main target, static visible names, noindex and helper load order",()=>{
+ assert.match(html,/<main id="main-content" tabindex="-1">/);
+ assert.match(html,/<h1><span id="bride-display">Alana<\/span>/);
+ assert.match(html,/name="robots" content="noindex"/);
+ assert.ok(html.indexOf('src="event-utils.js"')<html.indexOf('src="app.js"'));
+});
