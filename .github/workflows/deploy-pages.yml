@@ -20,18 +20,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run invitation regression tests
+        run: node --test tests/*.test.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Stage public website
         run: |
+          set -euo pipefail
           mkdir -p _site
           cp index.html style.css app.js config.js event-utils.js flora.js _site/
           cp -R assets fonts _site/
           test -s _site/index.html
           test -s _site/assets/photos/01.webp
+          test -s _site/assets/photos/13.webp
+          test -s _site/assets/flora/anggrek.svg
           test -s _site/fonts/Gloock-Regular.ttf
+          test -s _site/fonts/CrimsonPro-Regular.ttf
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
