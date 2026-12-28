@@ -128,6 +128,11 @@ $("blessing").textContent=EVENT.blessing;document.body.classList.toggle("batik",
  const guestParam = new URLSearchParams(location.search).get("to");
  const guestDisplay = Invitation.cleanName(guestParam, EVENT.guest);
  if (guestParam) { $("rsvp-name").value = guestDisplay; $("wish-name").value = guestDisplay; }
+ document.querySelectorAll('input[name="attendance"]').forEach(r =>
+  r.addEventListener("change", () => {
+   $("rsvp-guests-wrap").hidden =
+    document.querySelector('input[name="attendance"]:checked')?.value === "unable";
+  }));
  const showError = (id, errors) => {
   const el = $(id), msgs = Object.values(errors);
   el.hidden = !msgs.length; el.textContent = msgs.join(" ");
