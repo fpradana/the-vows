@@ -73,7 +73,7 @@ test("public metadata has no contradictory noindex directive",()=>{
 });
 
 test("each bundled photograph appears once across the complete invitation",()=>{
- const slots=[...html.matchAll(/data-photo="(\\d+)"/g)].map(match=>match[1]);
+ const slots=[...html.matchAll(/data-photo="([0-9]+)"/g)].map(match=>match[1]);
  assert.equal(slots.length,12);
  assert.equal(new Set(slots).size,12);
  assert.deepEqual([...slots].sort(),Object.keys(event.photoFiles).sort());
@@ -81,17 +81,17 @@ test("each bundled photograph appears once across the complete invitation",()=>{
 test("story and gallery use separate photographic chapters",()=>{
  const story=html.split('<section class="story">')[1].split('<section class="gallery"')[0];
  const gallery=html.split('<section class="gallery"')[1].split('<section class="promise"')[0];
- const storySlots=[...story.matchAll(/data-photo="(\\d+)"/g)].map(m=>m[1]);
- const gallerySlots=[...gallery.matchAll(/data-photo="(\\d+)"/g)].map(m=>m[1]);
+ const storySlots=[...story.matchAll(/data-photo="([0-9]+)"/g)].map(m=>m[1]);
+ const gallerySlots=[...gallery.matchAll(/data-photo="([0-9]+)"/g)].map(m=>m[1]);
  assert.equal(new Set([...storySlots,...gallerySlots]).size,storySlots.length+gallerySlots.length);
  assert.deepEqual(gallerySlots,["08","09","11","10","12","13"]);
 });
 test("editorial photo framing remains responsive at desktop, tablet and mobile",()=>{
  const css=read("style.css");
- assert.match(css,/grid-template-columns:repeat\\(12,minmax\\(0,1fr\\)\\)/);
- assert.match(css,/@media\\(min-width:760px\\) and \\(max-width:899px\\)/);
- assert.match(css,/@media\\(max-width:759px\\)/);
- assert.match(css,/\.strip \.ph\\{flex:0 1 620px/);
+ assert.ok(css.includes("grid-template-columns:repeat(12,minmax(0,1fr))"));
+ assert.ok(css.includes("@media(min-width:760px) and (max-width:899px)"));
+ assert.ok(css.includes("@media(max-width:759px)"));
+ assert.ok(css.includes(".strip .ph{flex:0 1 620px"));
 });
 
 test("story reveal is progressive enhancement with a no-observer fallback",()=>{
