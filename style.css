@@ -715,3 +715,115 @@ section p{
  .gallery-item figcaption{background:linear-gradient(180deg,#100d0b00,#100d0bf2 55%,#100d0b)}
  .carve p{text-shadow:0 2px 14px #000}
 }
+
+
+/* Iterations 29–31 — controlled ornament and deliberate reading zones.
+   Repeating motifs are treated as low-contrast textile, never as competing wallpaper. */
+.batik .lives{
+ background-image:
+  linear-gradient(rgba(244,240,232,.91),rgba(244,240,232,.91)),
+  url("assets/truntum.svg");
+ background-color:#f4f0e8;
+ background-size:auto,180px 180px;
+ background-position:center,center;
+}
+.batik .story{
+ background-image:
+  linear-gradient(rgba(29,58,47,.92),rgba(29,58,47,.92)),
+  url("assets/kawung.svg");
+ background-color:var(--leaf);
+ background-size:auto,220px 220px;
+ background-position:center,center;
+}
+.batik .day{
+ background-image:
+  linear-gradient(rgba(112,44,56,.91),rgba(112,44,56,.91)),
+  url("assets/truntum.svg");
+ background-color:var(--ox);
+ background-size:auto,190px 190px;
+ background-position:center,center;
+}
+.story .rain>p,.story .yes>p{
+ position:relative;
+ width:min(90%,34rem);
+ padding:1.4rem 1.5rem;
+ margin:1.4rem auto 2rem;
+ color:#fff8eb;
+ background:linear-gradient(110deg,#173328f2,#214535f2);
+ border-block:1px solid #c6a86a99;
+ box-shadow:0 14px 34px #07140e35;
+}
+.story .rain>p::before,.story .yes>p::before{
+ content:"";
+ display:block;
+ width:46px;
+ height:8px;
+ margin:0 auto 1rem;
+ background:linear-gradient(90deg,transparent 0 15%,#c6a86a 15% 85%,transparent 85%);
+ clip-path:polygon(0 40%,42% 40%,50% 0,58% 40%,100% 40%,100% 60%,58% 60%,50% 100%,42% 60%,0 60%);
+}
+.story .rain>p em,.story .yes>p em{
+ color:#f0d69b;
+}
+.lives .name{
+ box-shadow:0 12px 28px #160b0b45,0 0 0 1px #c6a86a;
+}
+.lives .name h3{
+ color:#fff8eb;
+}
+.lives .name p{
+ color:#f3e6d5;
+}
+.gallery-head .eyebrow{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:.8rem;
+ color:#a98748;
+ letter-spacing:.22em;
+ font-size:.82rem;
+ font-weight:600;
+}
+.gallery-head .eyebrow::before,.gallery-head .eyebrow::after{
+ content:"";
+ width:clamp(24px,5vw,54px);
+ height:1px;
+ background:currentColor;
+}
+.gallery-head h2{
+ margin-top:.7rem;
+}
+.gallery-head>p:last-child{
+ color:inherit;
+ opacity:.92;
+}
+.day .card{
+ color:#29211b;
+}
+.day .card #programme{
+ color:#3f3329;
+}
+.day .card #blessing{
+ color:#5b4b3c;
+}
+.day .card #venue{
+ color:#514438;
+}
+.day .card button{
+ min-height:48px;
+ padding:.75rem 1.2rem;
+}
+@media(max-width:759px){
+ .batik .lives{background-size:auto,145px 145px}
+ .batik .story{background-size:auto,175px 175px}
+ .batik .day{background-size:auto,155px 155px}
+ .story .rain>p,.story .yes>p{
+  width:min(92%,32rem);
+  padding:1.15rem .95rem;
+  margin:1rem auto 1.6rem;
+  font-size:clamp(1.45rem,6.4vw,1.9rem);
+  line-height:1.28;
+ }
+ .gallery-head .eyebrow{font-size:.76rem;letter-spacing:.16em}
+ .day .card #programme{font-size:1.08rem}
+}
