@@ -24,10 +24,18 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Stage public website
+        run: |
+          mkdir -p _site
+          cp index.html style.css app.js config.js event-utils.js flora.js _site/
+          cp -R assets fonts _site/
+          test -s _site/index.html
+          test -s _site/assets/photos/01.webp
+          test -s _site/fonts/Gloock-Regular.ttf
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
   deploy:
     environment:
       name: github-pages
