@@ -126,3 +126,15 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 - Added regression tests for reading hierarchy, image-caption contrast and ornamental/content layer order.
 - Commits: `94ed93d`, `8f7ab52`, `403a19c`.
 - No browser screenshot inspection has been performed in this pass. Visual acceptance and score remain pending actual desktop/tablet/mobile review.
+
+
+## Iterations 29–34 — concept-led richness and legibility (2026-12-28)
+- Batik patterns in the lives, story and programme sections are now subdued textile layers using a deliberate veil and larger repeat scale, rather than high-frequency wallpaper.
+- Story copy has a consistent dark-green reading plaque with a restrained gold divider; text remains the focal point.
+- Gallery eyebrow uses one consistent typographic divider system.
+- Couple information and programme text receive explicit foreground contrast.
+- Botanical illustration layers are tuned by section and breakpoint: full expressive presence on larger screens, softer on mobile to protect reading zones.
+- Demo notice, gallery captions and programme controls retain readable sizes and touch targets.
+- Regression coverage added for motif restraint, story plaque contrast, mobile floral opacity and text sizing.
+- Commits: `d13039a`, `509ea91`, `9ac53d5`, `1f98679`.
+- No screenshot/browser visual acceptance has been performed in this pass. Continue to hold the visual score until actual 390px, 768px and 1440px screenshots are reviewed.
