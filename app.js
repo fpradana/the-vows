@@ -12,10 +12,22 @@ shareButton?.addEventListener("click",async()=>{
   else{shareButton.textContent="Salin alamat undangan dari bilah alamat";}
  }catch(error){if(error.name!=="AbortError")shareButton.textContent="Coba bagikan kembali";}
 });
-function count(){const left=new Date(EVENT.start)-Date.now(),el=$("count");
- if(left<=0){el.innerHTML="<small>Hari bahagia telah tiba. Terima kasih atas doanya.</small>";return}
- el.innerHTML=Math.floor(left/864e5)+"<small>hari, "+Math.floor(left/36e5%24)+" jam, "+Math.floor(left/6e4%60)+" menit lagi</small>"}
-count();setInterval(count,30000);
+let countdownTimer;
+function count(){
+ const left=new Date(EVENT.start)-Date.now(),el=$("count");
+ if(left<=0){
+  const message=document.createElement("small");
+  message.textContent="Hari bahagia telah tiba. Terima kasih atas doanya.";
+  el.replaceChildren(message);
+  if(countdownTimer)clearInterval(countdownTimer);
+  return;
+ }
+ const detail=document.createElement("small");
+ detail.textContent="hari, "+Math.floor(left/36e5%24)+" jam, "+Math.floor(left/6e4%60)+" menit lagi";
+ el.replaceChildren(document.createTextNode(String(Math.floor(left/864e5))),detail);
+}
+count();
+if(new Date(EVENT.start)>Date.now())countdownTimer=setInterval(count,30000);
 let queued;function move(){queued=0;for(const e of document.querySelectorAll("[data-scene]")){const r=e.getBoundingClientRect();e.style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.9))).toFixed(3))}}
 const ask=()=>queued||=requestAnimationFrame(move);addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);move();
 // Owner-supplied photographs are local WebP assets; optional -m.webp variants can override mobile crops.
