@@ -197,3 +197,12 @@ Three hero prototypes rendered at 390/768/1440: A Grand Wedding Portal (full-ble
 Overhaul: hero portal gradient + heirloom plaque, botanical foreground depth, couple asymmetry, story chapter differentiation (oval/sheet/circle), album prints on ivory table with varied rotation, vows textile climax with larger words, closing album page, commercial stationery coherence, rotated guestbook notes, motion signatures for vows/RSVP.
 Responsive images: binary push still unavailable in this environment; CI-generation workflow patch remains the reliable route (generate 640w WebP in staging step, then enable srcset). Not silently abandoned; no broken srcset shipped.
 QA: overflow 0 at 320-1920 (Chromium emulation), tests + rendered QA pass. Independent score below 92 threshold — see report.
+
+## Phase 4N-4P botanical reconstruction (branch `redesign/phase-4n-4p-botanical-reconstruction`)
+Asset validation (ivory/forest/oxblood composites + alpha analysis): all three supplied WebP (canopy 296KB, garland 285KB, jasmine 213KB, 1000x750) carry dark-green background remnants (semi-transparent haze). Accepted ONLY on forest/dark grounds with mask fade; rejected for ivory/oxblood surfaces. SVG flora retained elsewhere.
+Integration (markup + CSS, rendered and verified locally): canopy as hero architectural foreground, garland crown over vows, jasmine corner in closing. Overflow 0 at 320-1920, tests pass.
+Binary upload unavailable in this environment (push tooling text-only; base64 via CLI exceeds argument limits). To avoid broken references, code is NOT committed to this branch; apply `docs/phase4n-integration.patch` after committing assets to exact paths:
+- assets/flora-premium/canopy.webp
+- assets/flora-premium/garland.webp
+- assets/flora-premium/jasmine.webp
+(source: THE_VOWS_BOTANICAL_CANDIDATES.zip supplied by owner; CI staging copies assets/ recursively, responsive pipeline already in Actions.)

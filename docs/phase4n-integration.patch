@@ -1,0 +1,57 @@
+--- /tmp/tv-main/index.html	2026-12-29 00:24:59.000394210 +0700
++++ index.html	2026-12-29 00:25:28.672618277 +0700
+@@ -1,5 +1,5 @@
+ <!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="description" content="The Vows — undangan pernikahan digital dengan fotografi editorial, kisah personal, detail acara, dan pengalaman interaktif."><meta name="theme-color" content="#10251d"><meta name="color-scheme" content="dark light"><link rel="canonical" href="https://fpradana.github.io/the-vows/"><meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="The Vows"><meta property="og:title" content="The Vows — Undangan Pernikahan"><meta property="og:description" content="Sebuah kisah, sebuah janji, dan hari yang ingin dikenang. Jelajahi undangan pernikahan digital The Vows."><meta property="og:url" content="https://fpradana.github.io/the-vows/"><meta property="og:image" content="https://fpradana.github.io/the-vows/assets/photos/01.webp"><meta property="og:image:alt" content="Pasangan berdiri bersama di bawah instalasi bunga pernikahan"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Vows — Undangan Pernikahan"><meta name="twitter:description" content="Sebuah kisah, sebuah janji, dan hari yang ingin dikenang."><meta name="twitter:image" content="https://fpradana.github.io/the-vows/assets/photos/01.webp"><link rel="preload" as="image" href="assets/photos/01.webp" fetchpriority="high"><link rel="preload" href="fonts/Gloock-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23702c38' stroke='%23c6a86a' stroke-width='2'/%3E%3C/svg%3E"><title>The Vows — Undangan Pernikahan</title><link rel="stylesheet" href="style.css">
+-<a class="skip-link" href="#main-content">Lewati ke isi undangan</a><header class="hero"><div class="flora" data-flora="open" aria-hidden="true"></div><div class="ph bg" data-photo="01"><img src="assets/photos/01.webp" alt="Pasangan berdiri bersama di bawah instalasi bunga pernikahan" loading="eager" fetchpriority="high" decoding="async"></div><div class="curtain l"></div><div class="curtain r"></div><div class="seal" aria-hidden="true"><span>R&amp;F</span></div>
++<a class="skip-link" href="#main-content">Lewati ke isi undangan</a><header class="hero"><div class="flora" data-flora="open" aria-hidden="true"></div><div class="ph bg" data-photo="01"><img src="assets/photos/01.webp" alt="Pasangan berdiri bersama di bawah instalasi bunga pernikahan" loading="eager" fetchpriority="high" decoding="async"></div><img class="canopy" src="assets/flora-premium/canopy.webp" alt="" aria-hidden="true" fetchpriority="high"><div class="curtain l"></div><div class="curtain r"></div><div class="seal" aria-hidden="true"><span>R&amp;F</span></div>
+ <div class="title"><svg class="mono" viewBox="0 0 120 120" aria-label="R dan F"><circle cx="60" cy="60" r="56" pathLength="1"/><circle cx="60" cy="60" r="49" pathLength="1"/><text x="60" y="73">R&amp;F</text></svg><h1><span id="bride-display">Rachma</span><em>&amp;</em><span id="groom-display">Fauzan</span></h1><p class="date"><time datetime="2027-06-19">Sabtu, 19 Juni 2027</time></p><p>Kepada <b id="guest">Tamu Undangan</b></p><a href="#dua">Buka Undangan</a><button id="share" type="button" aria-label="Bagikan tautan undangan">Bagikan Undangan</button><span id="share-status" class="sr-only" role="status"></span><p class="demo-note">Contoh undangan · gunakan nama tamu fiktif.</p></div></header>
+ <main id="main-content" tabindex="-1">
+ <section id="dua" class="lives"><div class="flora" data-flora="lives" aria-hidden="true"></div><p class="eyebrow chapter">MEMPELAI</p><h2>Dua kisah, <em>satu arah</em></h2>
+@@ -22,7 +22,7 @@
+     <figure class="gallery-item g-tall" data-photo="13"><img src="assets/photos/13.webp" alt="Siluet pasangan di depan bangunan" loading="lazy" decoding="async"><figcaption>Ke mana pun, berdampingan</figcaption></figure>
+   </div>
+ </section>
+-<section class="promise"><div class="flora" data-flora="promise" aria-hidden="true"></div><div class="carve" data-draw><h2>Janji kami</h2><p id="vow">Saling menjaga, saling mendengar, dan selalu pulang ke satu rumah.</p></div></section>
++<section class="promise"><img class="garland-crown" src="assets/flora-premium/garland.webp" alt="" aria-hidden="true" loading="lazy"><div class="flora" data-flora="promise" aria-hidden="true"></div><div class="carve" data-draw><h2>Janji kami</h2><p id="vow">Saling menjaga, saling mendengar, dan selalu pulang ke satu rumah.</p></div></section>
+ <section class="when"><div class="flora" data-flora="count" aria-hidden="true"></div><p class="eyebrow chapter">MENGHITUNG HARI</p><div class="timepiece"><p class="count-date" id="count-date">Sabtu, 19 Juni 2027</p>
+ <div class="count-units" aria-hidden="true">
+ <div class="unit"><span id="cd-days">–</span><small>Hari</small></div><i>·</i>
+@@ -84,5 +84,5 @@
+ <p class="copy-status" id="copy-status" role="status"></p>
+ </div></section>
+ <button id="music-toggle" type="button" hidden aria-pressed="false" aria-label="Putar musik latar">♪</button>
+-<footer data-scene><div class="flora" data-flora="end" aria-hidden="true"></div><div class="closing-photo ph"><img src="assets/photos/13.webp" alt="Siluet pasangan di depan bangunan" loading="lazy" decoding="async"></div><div><svg class="mono" viewBox="0 0 120 120" aria-label="R dan F"><circle cx="60" cy="60" r="56" pathLength="1"/><circle cx="60" cy="60" r="49" pathLength="1"/><text x="60" y="73">R&amp;F</text></svg><p class="closing-names">Rachma &amp; Fauzan</p><p>Sampai jumpa di hari kami.</p><a href="#">Kembali ke awal</a></div></footer>
++<footer data-scene><img class="jasmine-corner" src="assets/flora-premium/jasmine.webp" alt="" aria-hidden="true" loading="lazy"><div class="flora" data-flora="end" aria-hidden="true"></div><div class="closing-photo ph"><img src="assets/photos/13.webp" alt="Siluet pasangan di depan bangunan" loading="lazy" decoding="async"></div><div><svg class="mono" viewBox="0 0 120 120" aria-label="R dan F"><circle cx="60" cy="60" r="56" pathLength="1"/><circle cx="60" cy="60" r="49" pathLength="1"/><text x="60" y="73">R&amp;F</text></svg><p class="closing-names">Rachma &amp; Fauzan</p><p>Sampai jumpa di hari kami.</p><a href="#">Kembali ke awal</a></div></footer>
+ </main><script src="event-utils.js"></script><script src="engine.js"></script><script src="config.js"></script><script src="flora.js"></script><script src="app.js"></script></html>
+--- /tmp/tv-main/style.css	2026-12-29 00:24:59.001710365 +0700
++++ style.css	2026-12-29 00:25:28.675951830 +0700
+@@ -1544,3 +1544,29 @@
+  .promise.seen .carve{animation:unitRise 1.2s cubic-bezier(.2,.8,.2,1) both}
+  .rsvp.seen .response-card{animation:unitRise 1s cubic-bezier(.2,.8,.2,1) both}
+ }
++
++/* Phase 4N-4P botanical reconstruction.
++   Supplied WebP assets carry dark-green background remnants (validated on
++   ivory/forest/oxblood): used ONLY on forest/dark grounds, masked to fade.
++   Rejected for ivory and oxblood surfaces. SVG flora retained elsewhere. */
++.canopy{position:absolute;z-index:3;top:-2%;left:50%;translate:-50% 0;
++ width:min(118vw,1100px);pointer-events:none;
++ -webkit-mask-image:linear-gradient(#000 62%,transparent 96%);
++ mask-image:linear-gradient(#000 62%,transparent 96%);
++ filter:drop-shadow(0 18px 28px #0007)}
++@media(min-width:900px){.canopy{width:min(72vw,1100px);left:auto;right:-4%;translate:0 0}}
++.garland-crown{position:absolute;z-index:1;top:0;left:50%;translate:-50% -18%;
++ width:min(96vw,760px);pointer-events:none;opacity:.92;
++ -webkit-mask-image:linear-gradient(#000 58%,transparent 94%);
++ mask-image:linear-gradient(#000 58%,transparent 94%)}
++.promise{position:relative;overflow:hidden}
++.jasmine-corner{position:absolute;z-index:0;top:0;left:0;width:min(64vw,520px);
++ pointer-events:none;opacity:.85;
++ -webkit-mask-image:radial-gradient(90% 90% at 18% 22%,#000 46%,transparent 82%);
++ mask-image:radial-gradient(90% 90% at 18% 22%,#000 46%,transparent 82%)}
++main>footer{position:relative;overflow:hidden}
++@media(prefers-reduced-motion:no-preference){
++ .canopy{animation:canopyIn 2.2s .4s cubic-bezier(.2,.8,.2,1) both}
++ @keyframes canopyIn{from{opacity:0;translate:-50% -26px}to{opacity:1;translate:-50% 0}}
++ @media(min-width:900px){@keyframes canopyIn{from{opacity:0;translate:0 -26px}to{opacity:1;translate:0 0}}}
++}
