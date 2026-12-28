@@ -100,3 +100,22 @@ test("story reveal is progressive enhancement with a no-observer fallback",()=>{
  assert.match(app,/scenes\.forEach\(e=>e\.classList\.add\("seen"\)\)/);
  assert.match(app,/photoQuery\.addListener\?\.\(applyPhotos\)/);
 });
+
+test("ornamental richness remains layered without replacing the established palette",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.gallery::before/);
+ assert.match(css,/\.gallery::after/);
+ assert.match(css,/url\("assets\/kawung\.svg"\)/);
+ assert.match(css,/url\("assets\/truntum\.svg"\)/);
+ assert.match(css,/\.sheet\{[\s\S]*inset 0 0 0 7px/);
+ assert.match(css,/\.carve::before/);
+ assert.match(css,/\.day \.card::before/);
+});
+test("hero cover keeps its layered invitation frame and legible paired actions",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.hero \.title::before/);
+ assert.match(css,/\.hero \.title::after/);
+ assert.match(css,/\.hero \.title a\{[\s\S]*linear-gradient/);
+ assert.match(css,/\.hero \.title button\{[\s\S]*#10251dce/);
+ assert.match(css,/@media\(max-width:759px\)/);
+});
