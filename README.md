@@ -17,7 +17,7 @@ Edit `config.js`:
 - `focus` for mobile and desktop image crop positions
 - `batik` to enable or disable the simplified batik-inspired patterns
 
-The bundled names, venue, date, and copy remain demo content. Replace them before publishing.
+The bundled names, venue, date, and copy remain demo content. Replace them before publishing. Add `?to=Nama%20Tamu` to a URL to personalize the greeting; the **Bagikan undangan** action creates a guest-specific link using the Web Share API or clipboard.
 
 ## Photography
 Twelve owner-supplied images are bundled locally in `assets/photos/` as WebP files. The source filenames, dimensions, and slot mapping are documented in `assets/photos/PHOTO_SOURCES.json` and `ASSET_MANIFEST.md`. No remote image requests are required.
