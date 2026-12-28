@@ -1544,3 +1544,11 @@ main>footer .closing-names{letter-spacing:.01em}
  .promise.seen .carve{animation:unitRise 1.2s cubic-bezier(.2,.8,.2,1) both}
  .rsvp.seen .response-card{animation:unitRise 1s cubic-bezier(.2,.8,.2,1) both}
 }
+
+/* BM06: ceremonial entrance, independent from continuous SVG motion. */
+@media(prefers-reduced-motion:no-preference){
+ html.has-motion .hero.seen .f{animation:botanical-arrival 1.35s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--arrival,1.3s)}
+ .hero .f-foliage{--arrival:1.05s}.hero .f-anggrek{--arrival:1.35s}.hero .f-melati{--arrival:1.55s}.hero .f-ronce{--arrival:1.75s}.hero .f-fern{--arrival:1.9s}
+ body.returning .hero.seen .f{animation-delay:.2s;animation-duration:.8s}
+ @keyframes botanical-arrival{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
+}
