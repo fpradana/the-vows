@@ -11,13 +11,13 @@ This is a static HTML/CSS/JavaScript project. No package installation is require
 ## Personalize the invitation
 Edit `config.js`:
 - `bride`, `groom`, and parent details
-- `start` and `end` (include the correct UTC offset)
-- `venue`, `guest`, `blessing`, and `vow`
+- `brideDisplay`, `groomDisplay`, `start`, `end`, `timeZone`, and `programme` (include the correct UTC offset; keep the programme consistent with the event dates)
+- `venue`, `guest`, `blessing`, and `vow`; `demo` marks fictional sample content
 - `photoFiles` for slot-to-file mapping
 - `focus` for mobile and desktop image crop positions
 - `batik` to enable or disable the simplified batik-inspired patterns
 
-The bundled names, venue, date, and copy remain demo content. Replace them before publishing. Add `?to=Nama%20Tamu` to a URL to personalize the greeting; the **Bagikan undangan** action creates a guest-specific link using the Web Share API or clipboard.
+The bundled names, venue, date, and copy remain demo content. Replace them before publishing. Add `?to=Nama%20Tamu` to a URL to personalize the greeting for the fictional demo only; the **Bagikan undangan** action creates a guest-specific demo link using the Web Share API or clipboard. Do not put real guest names in public URLs. Commercial invitations need opaque server-validated tokens.
 
 ## Photography
 Twelve owner-supplied images are bundled locally in `assets/photos/` as WebP files. The source filenames, dimensions, and slot mapping are documented in `assets/photos/PHOTO_SOURCES.json` and `ASSET_MANIFEST.md`. No remote image requests are required.
@@ -32,4 +32,4 @@ Optional mobile-specific crop variants are listed in `config.js` as `mobileFiles
 - Interactions, countdown, photo loading, parallax, and calendar export: `app.js`
 
 ## QA status
-JavaScript syntax checks pass. The supplied WebP assets were verified readable and are referenced locally. Browser rendering, Safari, physical-device performance, and final crop review remain outstanding; see `HANDOFF.md`.
+Run `node --test tests/invitation.test.cjs` (Node 18+). Eight local regression tests pass, including calendar export, guest/date/monogram logic, static asset paths, and photo file signatures. JavaScript syntax checks pass. The supplied WebP assets were verified readable and are referenced locally. Browser rendering, Safari, physical-device performance, and final crop review remain outstanding; see `HANDOFF.md`.

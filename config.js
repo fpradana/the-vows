@@ -1,7 +1,8 @@
 // Fictional demo data. Edit here.
-const EVENT={bride:"Alana Prameswari",groom:"Raka Adiwangsa",
+const EVENT={demo:true,timeZone:"Asia/Jakarta",brideDisplay:"Alana",groomDisplay:"Raka",bride:"Alana Prameswari",groom:"Raka Adiwangsa",
 brideParents:"Putri Bapak Surya dan Ibu Ratna",groomParents:"Putra Bapak Hendra dan Ibu Maya",
 start:"2027-06-19T09:00:00+07:00",end:"2027-06-19T14:00:00+07:00",
+programme:["Akad / pemberkatan 09.00 WIB","Resepsi 11.00–14.00 WIB","Busana: formal, nuansa hangat"],
 venue:"Gedung Contoh (lokasi fiktif), Jakarta",guest:"Tamu Undangan",
 blessing:"Mohon doa restu untuk langkah baru kami.",batik:true,
 vow:"Saling menjaga, saling mendengar, dan selalu pulang ke satu rumah.",

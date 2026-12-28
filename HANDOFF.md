@@ -78,3 +78,12 @@ Remaining: botanicals are still stylised SVG; no motion redesign; hero pattern i
 
 ### Verification caveat
 - Changes are source-level edits only. No live browser screenshot, keyboard traversal, Lighthouse/Core Web Vitals, network waterfall, Safari or physical-device verification was performed in this pass. Do not treat these as runtime QA passes.
+
+## Iterations 09–11 — guest configuration, photo loading and regression (2026-12-28)
+- The branch continued from `2b4dd463`; retained Nusantara Romantic Couture, original assets and visual choreography.
+- Iteration 09: configurable display names, monogram, timezone-formatted hero date and programme, whitespace-safe guest name; explicit fictional demo notice and live status for sharing. Calendar export validates dates, escapes text, folds RFC 5545 lines and uses an event-specific stable UID.
+- Iteration 10: real local WebP URLs in static markup, native lazy-loading below the fold (including configured gallery slots), optional mobile crop variants with fallback, meaningful static image alt text, accessible main target, visible gallery without JS. Hero image keeps high fetch priority. Disabled batik pattern respected on desktop hero.
+- Iteration 11: added eight Node regression tests, all PASS locally; `node --check` passes for config, app and helper; all twelve WebP files verified readable with Pillow. Actual HTML/CSS/JS and all referenced source assets retrieved from GitHub.
+- Runtime limitation: local Chromium launcher exists but its executable is missing. No new browser screenshot, live keyboard, visual motion, performance, Safari, or mobile-device QA claimed. Source checks do not certify creative quality.
+- Commercial scope remains blocked: actual event content, photo rights/consent, secure RSVP/token backend, real-device review. No backend or fake RSVP submissions introduced. No merge to main or deployment assumed.
+- Next: visual QA on a functioning browser, botanical/motif/material composition and promise/countdown polish based on screenshots, then CP11–14/CP15–25 acceptance gates in docs/ROADMAP.md and docs/PRD.md.
