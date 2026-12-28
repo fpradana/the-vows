@@ -26,19 +26,14 @@ article{position:relative;max-width:560px;margin:3rem auto 0;--q:calc(1 - var(--
 .round{width:min(86vw,520px);aspect-ratio:1;border-radius:50%;margin:5rem auto 0;border:10px double var(--gold);scale:calc(1.5 - var(--p,1)*.5)}
 .day{background:var(--paper);color:var(--ink)}.card{max-width:560px;margin:auto;border:12px double var(--gold);border-radius:999px 999px 8px 8px;padding:6rem 1rem 2.5rem;background:#fffaf0;box-shadow:0 25px 60px #702c3844;translate:0 calc((1 - var(--p,1))*70px);rotate:calc((1 - var(--p,1))*4deg)}.card p{margin:1.3rem 0}.card h2{font-size:clamp(2.6rem,10vw,4.5rem)}
 #count{font:clamp(5rem,26vw,10rem)/1 G;color:var(--ox)}#count small{display:block;font:italic 1.3rem C}
-footer .bg{scale:calc(1.25 - var(--p,1)*.25)}
 @media(min-width:900px){.lives{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-inline:6vw}.lives h2,.lives>.mono{grid-column:1/-1;justify-self:center}.groom{margin-top:14rem}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;scroll-behavior:auto}.curtain{display:none}.arch,.tall,.strip,.card{translate:none;rotate:none}.iris{clip-path:none}.round,footer .bg{scale:1}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;scroll-behavior:auto}.curtain{display:none}.arch,.tall,.strip,.card{translate:none;rotate:none}.iris{clip-path:none}.round{scale:1}}
 :root{--leaf:#1d3a2f}
 .flora{position:absolute;pointer-events:none;width:min(100%,900px);z-index:2;animation:bloom 2.4s 1s cubic-bezier(.2,.8,.2,1) both}@keyframes bloom{from{scale:1.3;opacity:0;rotate:-6deg}}
-.t{top:0;left:0;right:0;margin:auto}.bl,.br{bottom:-20px;width:min(52%,400px)}.bl{left:-30px}.br{right:-30px;transform:scaleX(-1)}
 .title{z-index:3;background:linear-gradient(transparent,#10251ddd 35%)}.curtain{z-index:4;background:url(assets/kawung.svg),linear-gradient(90deg,#12291f,#2d5543,#12291f)}
 .lives{padding-top:14rem}article,.lives h2{z-index:3}.batik .lives{background:url(assets/truntum.svg) #f4f0e8}.lives h2{background:#f4f0e8;padding:.6rem 1.4rem;border-radius:50%/40%}
 .story{background:var(--leaf)}.batik .story{background:url(assets/kawung.svg) var(--leaf)}.story p,.story h2{position:relative;background:var(--leaf);width:fit-content;margin-inline:auto;padding:1rem 1.5rem}
-.side{right:-90px;top:-40px;width:300px;rotate:180deg}
-.batik .day{background:url(assets/truntum.svg) var(--ox)}.card{position:relative;z-index:1;padding-top:11rem;border-radius:8px}.card .in{top:0;left:0;width:100%}.day>.flora{z-index:3;bottom:-60px;width:40%;max-width:330px;translate:0 calc((1 - var(--p,1))*80px)}.day{padding-bottom:9rem}
-.band{height:90px;background:url(assets/kawung.svg) var(--ox);border-block:6px double var(--gold)}
-footer>.t{translate:0 calc((1 - var(--p,1))*-90px)}
+.batik .day{background:url(assets/truntum.svg) var(--ox)}.card{position:relative;z-index:1;padding-top:11rem;border-radius:8px}.day>.flora{z-index:3;bottom:-60px;width:40%;max-width:330px;translate:0 calc((1 - var(--p,1))*80px)}.day{padding-bottom:9rem}
 body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#12291f)}
 @media(prefers-reduced-motion:reduce){.flora{translate:none!important}}
 /* Session 04 */
@@ -107,7 +102,6 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
 .gallery-item:nth-child(n){grid-column:auto;grid-row:auto}
 .gallery-item:nth-child(1){grid-area:a}.gallery-item:nth-child(2){grid-area:b}.gallery-item:nth-child(3){grid-area:c}
 .gallery-item:nth-child(4){grid-area:e}.gallery-item:nth-child(5){grid-area:d}.gallery-item:nth-child(6){grid-area:f}
-@media(max-width:759px){.gallery-grid{grid-template-areas:"a a" "b c" "b d" "e e" "f f"}.gallery-item:nth-child(6){aspect-ratio:4/5;height:auto}.gallery-grid{grid-template-rows:190px 190px 190px 190px auto}}
 @media(min-width:900px){
  /* hero: title on the left panel, arched portrait on the right */
  .hero{background:url(assets/kawung.svg),linear-gradient(90deg,#10251d,#1d3a2f);place-items:center start}
@@ -138,9 +132,6 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
 @media(min-width:900px){.title a,.title button{background:#10251d}}
 
 
-/* Iteration 02 — keep the hero orchid clear of the A&R monogram on tablet and desktop */
-@media(min-width:760px){
-}
 
 
 /* Iteration 03 — position orchid by species, not fragile DOM order */
@@ -161,7 +152,7 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
  .f{opacity:1!important;scale:1!important;translate:none!important;rotate:var(--r)!important}
  .hang{transform:none!important}
  [data-draw] path{stroke-dashoffset:0!important}
- .arch,.tall,.strip,.card,.iris,.round,footer .bg{translate:none!important;rotate:none!important;scale:1!important;clip-path:none!important}
+ .arch,.tall,.strip,.card,.iris,.round{translate:none!important;rotate:none!important;scale:1!important;clip-path:none!important}
 }
 
 
@@ -888,4 +879,144 @@ footer>.flora{opacity:.82}
  .lives>.flora,.story>.flora,.promise>.flora,.when>.flora,.day>.flora,footer>.flora{
   opacity:.68;
  }
+}
+
+/* Phase 0 — critical visual defect remediation.
+   Richness through composition, not decoration quantity.
+   Fixes: story caption contrast, gallery grid/captions, hero mobile/tablet
+   composition, CTA/demo hierarchy, eyebrow contrast. Identity unchanged. */
+
+/* A. Story captions: one reading system. The sheet caption joins the
+   rain/yes leaf plaque instead of dark text on a dark ground (was 1.24:1). */
+.story .sheet>p{
+ color:#fff8eb;
+ background:linear-gradient(110deg,#173328f2,#214535f2);
+ border-block:1px solid #c6a86a99;
+ box-shadow:0 14px 34px #07140e35;
+ padding:1.15rem 1.4rem;
+ max-width:38ch;
+}
+.story .sheet>p::before,.story .sheet>p::after{color:#e1c786}
+
+/* F. Eyebrow: antique gold darkened to AA on ivory (was 2.96:1). */
+.gallery-head .eyebrow{color:#7a5a22}
+
+/* B+E. Gallery: portrait-first grid, captions below the photograph on ivory.
+   One landscape feature tile (photo 10) plus the landscape closing frame. */
+.gallery-grid{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-rows:none;grid-auto-rows:auto;
+ grid-template-areas:"a b c" "d d e" "f f f";
+ align-items:stretch;
+}
+.gallery-item{
+ display:flex;flex-direction:column;
+ aspect-ratio:auto;height:auto;min-height:0;
+ background:#fffaf0;
+}
+.gallery-item img{flex:none;width:100%;height:auto;aspect-ratio:3/4}
+.gallery-item:nth-child(1){grid-area:a}
+.gallery-item:nth-child(2){grid-area:b}
+.gallery-item:nth-child(3){grid-area:c}
+.gallery-item:nth-child(4){grid-area:d}
+.gallery-item:nth-child(5){grid-area:e}
+.gallery-item:nth-child(6){grid-area:f}
+.gallery-item:nth-child(4) img{aspect-ratio:16/9}
+.gallery-item:nth-child(6) img{aspect-ratio:21/9}
+.gallery-item:nth-child(5) img{flex:1 1 auto;aspect-ratio:auto;min-height:0}
+.gallery-item figcaption{
+ position:static;flex:none;
+ background:#fffaf0;color:#4e4037;
+ padding:.7rem .9rem .85rem;
+ font-size:1.02rem;line-height:1.3;text-align:left;
+ text-shadow:none;
+ border-top:1px solid #c6a86a66;
+}
+@media(max-width:759px){
+ .gallery-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"a b" "c e" "d d" "f f";
+  gap:12px;
+ }
+ .gallery-item:nth-child(5) img{flex:none;aspect-ratio:3/4}
+ .gallery-item:nth-child(6) img{aspect-ratio:16/9}
+ .gallery-item figcaption{padding:.6rem .7rem .7rem;font-size:.98rem}
+}
+@media(max-width:380px){
+ .gallery-item figcaption{padding:.55rem .6rem .65rem;font-size:.94rem}
+}
+
+/* C+D. Hero: pattern removed from behind the names at every width;
+   demo notice is a quiet label, never a third button. */
+.hero .title::before{
+ background:linear-gradient(160deg,#10251df2,#10251dd9);
+}
+.hero .title a{font-size:1.05rem;min-height:52px}
+.hero .title button{
+ font-size:.98rem;min-height:48px;
+ background:#10251d99;border-color:#c6a86a99;color:#f4f0e8;
+}
+.hero .title .demo-note{
+ display:block;border:0;background:none;box-shadow:none;
+ margin:.95rem auto 0;padding:0;
+ font-size:.85rem;letter-spacing:.05em;color:#f4f0e8;opacity:.72;
+}
+.hero h1 span{text-wrap:balance;overflow-wrap:break-word}
+
+/* C. Mobile hero: photograph first (56svh, faces clear), title plaque as a
+   bottom sheet overlapping the photograph by 40px. */
+@media(max-width:759px){
+ .hero{display:block;min-height:100svh;background:#10251d}
+ .hero .bg{position:relative;inset:auto;width:100%;height:56svh}
+ .hero .bg img{object-position:50% 30%}
+ .hero .flora{z-index:2;opacity:.6}
+ .hero .title{
+  z-index:3;margin-top:-40px;width:100%;
+  padding:1.7rem 1.15rem 2.1rem;
+  background:#10251d;
+  box-shadow:0 -18px 40px #07140e66;
+ }
+ .hero .title::before{inset:.55rem .55rem;background:none}
+ .hero .mono{width:72px;height:72px}
+ .hero h1{font-size:clamp(2.35rem,11.5vw,3.9rem);line-height:1.02}
+ .hero .date{margin-top:.55rem}
+ .hero .title a{display:block;width:min(100%,330px);margin:1rem auto 0;padding:.8rem 1.2rem}
+ .hero .title button{display:inline-block;margin:.65rem auto 0;padding:.65rem 1.1rem}
+ .hero .title::after{margin-top:.85rem}
+}
+
+/* C. Tablet hero: intentional split — plaque left, arched photograph right. */
+@media(min-width:760px) and (max-width:899px){
+ .hero{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  place-items:stretch;min-height:100svh;
+  background:url(assets/kawung.svg),linear-gradient(90deg,#10251d,#1d3a2f);
+ }
+ body:not(.batik) .hero{background:linear-gradient(90deg,#10251d,#1d3a2f)}
+ .hero .bg{
+  position:relative;inset:auto;grid-column:2;grid-row:1;
+  width:auto;height:auto;opacity:1;
+  margin:4svh 4vw 0 0;
+  border-radius:999px 999px 0 0;border:2px solid var(--gold);border-bottom:0;
+  box-shadow:0 0 0 10px #10251d,0 0 0 11px var(--gold);
+ }
+ .hero .bg img{object-position:50% 30%}
+ .hero .flora{z-index:2;opacity:.75}
+ .hero .title{
+  grid-column:1;grid-row:1;z-index:3;width:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem 1.8rem;background:#10251d;
+ }
+ .hero .title::before{inset:1rem;background:none}
+ .hero .mono{width:84px;height:84px}
+ .hero h1{font-size:clamp(2.7rem,7.6vw,4.1rem);line-height:1.02}
+ .hero .title a{display:block;width:min(100%,310px);margin:1.1rem auto 0;padding:.8rem 1.2rem}
+ .hero .title button{display:inline-block;margin:.65rem auto 0;padding:.65rem 1.1rem}
+}
+
+/* Desktop: composition preserved; only hierarchy/contrast refinements. */
+@media(min-width:900px){
+ .hero h1{font-size:min(9.2vw,17.5svh)}
+ .hero .title a{padding:.8rem 1.7rem}
+ .hero .title button{padding:.72rem 1.35rem}
 }
