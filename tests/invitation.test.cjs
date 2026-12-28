@@ -93,3 +93,10 @@ test("editorial photo framing remains responsive at desktop, tablet and mobile",
  assert.match(css,/@media\\(max-width:759px\\)/);
  assert.match(css,/\.strip \.ph\\{flex:0 1 620px/);
 });
+
+test("story reveal is progressive enhancement with a no-observer fallback",()=>{
+ const app=read("app.js");
+ assert.match(app,/"IntersectionObserver" in window/);
+ assert.match(app,/scenes\.forEach\(e=>e\.classList\.add\("seen"\)\)/);
+ assert.match(app,/photoQuery\.addListener\?\.\(applyPhotos\)/);
+});
