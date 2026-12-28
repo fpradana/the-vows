@@ -1,0 +1,60 @@
+name: Extract THE VOWS release ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "THE_VOWS_SESSION_05.zip"
+      - ".github/workflows/extract-session-05.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extract-session-05
+  cancel-in-progress: false
+
+jobs:
+  extract-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract release into repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f THE_VOWS_SESSION_05.zip
+          mkdir -p /tmp/the-vows-release
+          unzip -q THE_VOWS_SESSION_05.zip -d /tmp/the-vows-release
+          shopt -s dotglob nullglob
+          entries=(/tmp/the-vows-release/*)
+          if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ]; then
+            source_dir="${entries[0]}"
+          else
+            source_dir="/tmp/the-vows-release"
+          fi
+          cp -a "${source_dir}/." .
+          rm -f THE_VOWS_SESSION_05.zip
+          test -f index.html
+          test -f app.js
+          test -f style.css
+          test -f config.js
+          test -d assets/photos
+          count=$(find assets/photos -maxdepth 1 -type f \( -name '*.webp' -o -name '*.jpg' -o -name '*.png' \) | wc -l)
+          test "$count" -ge 1
+      - name: Commit extracted source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted source changes to commit."
+            exit 0
+          fi
+          git commit -m "Extract THE VOWS Session 05 source and photography"
+          git push
