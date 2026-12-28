@@ -165,3 +165,28 @@ test("gallery eyebrow has a single consistent ornamental divider system",()=>{
  assert.match(css,/\.gallery-head \.eyebrow::before,.gallery-head \.eyebrow::after/);
  assert.match(css,/\.gallery-head h2\{[\s\S]*margin-top:\.7rem/);
 });
+
+test("batik mode uses textile motifs as subdued material texture",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.batik \.lives\{[\s\S]*background-size:auto,180px 180px/);
+ assert.match(css,/\.batik \.story\{[\s\S]*background-size:auto,220px 220px/);
+ assert.match(css,/\.batik \.day\{[\s\S]*background-size:auto,190px 190px/);
+});
+test("story captions have a consistent readable plate and accent treatment",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.story \.rain>p,.story \.yes>p\{[\s\S]*background:linear-gradient/);
+ assert.match(css,/\.story \.rain>p::before,.story \.yes>p::before/);
+ assert.match(css,/\.story \.rain>p em,.story \.yes>p em/);
+});
+test("mobile botanical overlays are deliberately softened",()=>{
+ const css=read("style.css");
+ assert.match(css,/@media\(max-width:759px\)\{[\s\S]*\.lives>\.flora\{opacity:\.58\}/);
+ assert.match(css,/@media\(max-width:759px\)\{[\s\S]*\.story>\.flora\{opacity:\.5\}/);
+ assert.match(css,/\.gallery-item figcaption\{[\s\S]*font-size:1rem/);
+});
+test("demo notice and programme typography remain readable on phones",()=>{
+ const css=read("style.css");
+ assert.match(css,/\.hero \.title \.demo-note\{[\s\S]*background:#10251dcc/);
+ assert.match(css,/\.day \.card #programme\{[\s\S]*font-size:clamp/);
+ assert.match(css,/\.day \.card button\{[\s\S]*min-height:48px/);
+});
