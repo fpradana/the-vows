@@ -133,7 +133,6 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
 .hero .f:nth-child(8){left:auto!important;right:-12%}
 @media(min-width:900px){
  .hero .f:nth-child(2){left:auto!important;right:-18%;top:-20%!important}
- .hero .f:nth-child(3){left:-7%!important;top:-14%!important;width:min(34%,400px)!important}
  .hero .f:nth-child(8){right:-9%!important;bottom:auto!important;top:46%!important;width:min(20%,240px)!important}
 }
 @media(min-width:900px){.title a,.title button{background:#10251d}}
@@ -141,5 +140,9 @@ body:not(.batik) .curtain{background:linear-gradient(90deg,#12291f,#2d5543,#1229
 
 /* Iteration 02 — keep the hero orchid clear of the A&R monogram on tablet and desktop */
 @media(min-width:760px){
- .hero .f:nth-child(3){left:-20%!important;top:-24%!important;width:min(24%,210px)!important;max-width:210px}
 }
+
+
+/* Iteration 03 — position orchid by species, not fragile DOM order */
+.hero .f-anggrek{left:0!important;right:auto!important;top:0!important;bottom:auto!important;width:min(22%,150px)!important;max-width:150px}
+@media(min-width:900px){.hero .f-anggrek{left:0!important;top:0!important;width:min(18%,180px)!important;max-width:180px}}
