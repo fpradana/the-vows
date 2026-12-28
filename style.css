@@ -1020,3 +1020,155 @@ footer>.flora{opacity:.82}
  .hero .title a{padding:.8rem 1.7rem}
  .hero .title button{padding:.72rem 1.35rem}
 }
+
+/* Phase 1–2 — master art direction: "Arched Garden Invitation".
+   One signature shape (the arch), one motif per section, botanicals as
+   architecture. Rich moments alternate with calm reading moments. */
+.eyebrow.chapter{
+ display:flex;align-items:center;justify-content:center;gap:1rem;
+ font:600 .8rem/1.2 C,Georgia,serif;letter-spacing:.3em;color:#7a5a22;
+ position:relative;z-index:3;margin-bottom:1rem;
+}
+.eyebrow.chapter::before,.eyebrow.chapter::after{
+ content:"";width:clamp(28px,6vw,64px);height:1px;background:currentColor;opacity:.7}
+.eyebrow.chapter.light{color:#e1c786}
+.beat{
+ display:block;font:600 .72rem/1.2 C,Georgia,serif;letter-spacing:.28em;
+ text-transform:uppercase;color:#e1c786;margin-bottom:.7rem;font-style:normal}
+
+/* Hero material: large-scale kawung under a leaf vignette — textile, not wallpaper */
+.hero{background:
+ radial-gradient(120% 90% at 50% 0%,transparent 40%,#0a1a13cc 100%),
+ linear-gradient(rgba(16,37,29,.86),rgba(16,37,29,.93)),
+ url(assets/kawung.svg) center/420px,#10251d}
+body:not(.batik) .hero{background:radial-gradient(120% 90% at 50% 0%,#1d3a2f,#0a1a13)}
+.hero .bg{border:2px solid var(--gold);
+ box-shadow:0 0 0 10px #10251d,0 0 0 11px #c6a86a99,0 34px 70px #0009}
+.hero .f-kenanga{filter:saturate(.72) brightness(.96)}
+
+/* Mobile hero: arched photograph, arch-topped plaque overlapping it —
+   one bespoke invitation object, no rectangular seam. */
+@media(max-width:759px){
+ .hero{padding:14px 14px 0}
+ .hero .bg{width:100%;height:56svh;border-radius:999px 999px 26px 26px}
+ .hero .title{
+  margin:-64px 6px 0;border-radius:190px 190px 20px 20px;
+  padding:3.4rem 1.15rem 2.2rem;
+  background:linear-gradient(180deg,#143327,#10251d 55%);
+  box-shadow:0 -14px 44px #07140e80,inset 0 0 0 1px #c6a86a66;
+ }
+ .hero .title::before{inset:.6rem;border-radius:180px 180px 14px 14px}
+ .hero .mono{width:66px;height:66px}
+}
+/* Tablet hero: plaque becomes an arch card; type scale fills the split. */
+@media(min-width:760px) and (max-width:899px){
+ .hero{padding:0 0 0 4vw}
+ .hero .title{
+  margin:5svh 0;border-radius:210px 210px 22px 22px;
+  background:linear-gradient(180deg,#143327,#10251d 60%);
+  box-shadow:inset 0 0 0 1px #c6a86a66,0 30px 60px #0007;
+  padding:4.2rem 2rem 3rem;
+ }
+ .hero .title::before{inset:.7rem;border-radius:200px 200px 16px 16px}
+ .hero .mono{width:92px;height:92px}
+ .hero h1{font-size:clamp(3.2rem,8.6vw,4.6rem)}
+ .hero .date{font-size:1.5rem;margin-top:.7rem}
+ .hero .bg{margin:4svh 4vw 0 2vw}
+}
+/* Desktop hero: deeper layers, calmer field, eye guided to arch + names. */
+@media(min-width:900px){
+ .hero .title::before{border-radius:6px}
+ .hero .bg{box-shadow:0 0 0 12px #10251d,0 0 0 13px #c6a86a99,34px 34px 0 -6px #702c38,0 44px 90px #000a}
+}
+
+/* Couple: editorial spread. Bride arch, groom tall frame, plaques as
+   printed name cards; botanicals behind, never over faces. */
+.lives .eyebrow.chapter{grid-column:1/-1}
+.lives h2{margin-inline:auto}
+.arch{box-shadow:0 0 0 12px #f4f0e8,0 0 0 13px var(--gold),0 30px 55px #2a1c1433}
+.tall{border:8px solid #fffaf0;outline:1px solid var(--gold);outline-offset:6px;
+ box-shadow:20px 20px 0 -4px #702c38,0 30px 55px #2a1c1433}
+.lives .name{border-radius:4px}
+@media(max-width:759px){
+ .lives{padding-top:7rem}
+ .bride{margin-left:0;margin-right:8%}
+ .groom{margin-left:8%;margin-right:0}
+ .arch{width:88%}
+ .tall{width:82%}
+}
+@media(min-width:900px){
+ .lives{column-gap:3vw}
+ .bride{margin-top:2rem}
+ .groom{margin-top:9rem}
+ .arch{width:86%}
+ .tall{width:78%}
+}
+
+/* Story: three chapters, three scales. Iris opening, printed sheet,
+   circular finale; gold thread connects the beats. */
+.story .eyebrow.chapter{margin-top:1rem}
+.story h2{margin-inline:auto}
+.rain .iris{border:2px solid #c6a86a88;box-shadow:0 34px 70px #0008}
+.sheet{border-radius:3px}
+.yes .round{box-shadow:0 34px 70px #0008,0 0 0 12px #1d3a2f,0 0 0 13px #c6a86a88}
+@media(min-width:900px){
+ .story .rain .iris{border-radius:999px 999px 22px 22px;clip-path:none}
+ .story .yes p{font-size:clamp(2rem,3.4vw,3rem)}
+}
+@media(max-width:759px){
+ .rain .iris{height:72svh;border-radius:999px 999px 22px 22px;clip-path:none;width:calc(100% - 2rem)}
+}
+
+/* Gallery album: offset middle column, printed captions with hairline,
+   feature tile double-framed. Geometry from Phase 0 preserved. */
+.gallery{background:
+ linear-gradient(rgba(244,240,232,.94),rgba(244,240,232,.94)),
+ url(assets/truntum.svg) center/260px,#f4f0e8}
+body:not(.batik) .gallery{background:#f4f0e8}
+.gallery-item{border-radius:3px}
+.gallery-item figcaption{font-style:normal}
+.gallery-item figcaption::before{content:"✦ ";color:#7a5a22;font-size:.8em}
+.gallery-item:nth-child(4){outline:1px solid #b99756;outline-offset:5px}
+@media(min-width:760px){
+ .gallery-item:nth-child(2){translate:0 34px}
+ .gallery-item:nth-child(5){translate:0 34px}
+ .gallery-grid{margin-bottom:34px}
+}
+
+/* Batik as material: calmer fields in promise/countdown, larger scale. */
+.promise{background-image:linear-gradient(rgba(61,20,29,.88),rgba(61,20,29,.94)),url(assets/kawung.svg);
+ background-size:auto,340px;background-blend-mode:normal}
+body:not(.batik) .promise{background:radial-gradient(circle at 50% 44%,#8e3b4b,#3d141d)}
+.when{background-image:linear-gradient(rgba(244,240,232,.93),rgba(244,240,232,.93)),url(assets/truntum.svg);
+ background-size:auto,280px}
+body:not(.batik) .when{background:#f4f0e8}
+
+/* Section transitions: scalloped paper edge into gallery and programme. */
+.gallery,.day{--scallop:radial-gradient(circle at 12px -4px,transparent 13px,#000 14px)}
+.gallery::before{inset:22px clamp(10px,2.2vw,28px)}
+
+/* Motion: arch reveal + plaque rise, once, information never delayed.
+   Reduced-motion global rules already neutralise these. */
+.hero .bg{animation:settle 3.2s cubic-bezier(.2,.7,.2,1) both}
+.seen .arch,.seen .tall{transition:translate 1.4s cubic-bezier(.2,.8,.2,1)}
+.gallery-item{transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+@media(min-width:760px){
+ .gallery.seen .gallery-item:nth-child(2){translate:0 34px}
+ .gallery.seen .gallery-item:nth-child(5){translate:0 34px}
+}
+
+/* Closing finale + countdown label + programme heading contrast */
+.eyebrow.chapter{white-space:nowrap}
+.when .eyebrow.chapter{margin-bottom:.5rem}
+.day .card h2{background:none;color:#7a5a22;-webkit-text-fill-color:#7a5a22}
+footer{place-items:center}
+.closing-photo{
+ position:relative;z-index:1;width:min(78vw,430px);aspect-ratio:4/5;
+ border-radius:999px 999px 22px 22px;border:2px solid var(--gold);
+ box-shadow:0 0 0 10px #191818,0 0 0 11px #c6a86a99,0 34px 70px #000a;
+ margin:7rem auto -3.2rem;
+}
+.closing-photo img{object-position:50% 42%}
+footer>div:last-child{padding-top:4.6rem;background:linear-gradient(transparent,#19080cee 30%)}
+.closing-names{font:400 clamp(2rem,7vw,3rem)/1.05 G,Georgia,serif;color:#f1dca6;margin-bottom:.5rem}
+@media(min-width:900px){.closing-photo{width:min(34vw,460px)}}
