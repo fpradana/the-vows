@@ -1561,3 +1561,6 @@ main>footer .closing-names{letter-spacing:.01em}
 .hero .title{z-index:4}
 .hero .title a,.hero .title button{border:1px solid #c6a86a;box-shadow:inset 0 0 0 3px #702c38,inset 0 0 0 4px #c6a86a66}
 @media(max-width:759px){.hero .bg{height:56svh}.hero .title{margin-top:-2.6rem}.hero .f.canopy-accent{opacity:.7}}
+
+/* BM17 performance: avoid animated full-image filter surfaces on compact screens. */
+@media(max-width:759px){.hero .f,.hero .f.canopy-accent{filter:none}}
