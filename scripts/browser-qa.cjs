@@ -23,6 +23,16 @@ const fs = require('node:fs');
       await page.screenshot({path:'qa-evidence/full-'+width+'.png',fullPage:true});
       await page.close();
     }
+    const motion=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+    await motion.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+    const timings=await motion.evaluate(()=>new Promise(resolve=>{
+      const frames=[];let previous;const start=performance.now();
+      function tick(now){if(previous!==undefined)frames.push(now-previous);previous=now;if(now-start<4000)requestAnimationFrame(tick);else{frames.sort((a,b)=>a-b);resolve({samples:frames.length,median:frames[Math.floor(frames.length*.5)],p95:frames[Math.floor(frames.length*.95)],max:frames.at(-1)});}}
+      requestAnimationFrame(tick);
+    }));
+    await motion.screenshot({path:'qa-evidence/motion-390.png'});
+    fs.writeFileSync('qa-evidence/motion.json',JSON.stringify(timings,null,2));
+    await motion.close();
   } finally {
     fs.writeFileSync('qa-evidence/results.json',JSON.stringify(results,null,2));
     await browser.close();
