@@ -11,7 +11,14 @@ const fs = require('node:fs');
       page.on('pageerror', e=>errors.push(e.message));
       await page.goto('http://127.0.0.1:8765/',{waitUntil:'networkidle'});
       await page.screenshot({path:'qa-evidence/open-'+width+'.png'});
-      const result=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,flora:document.querySelectorAll('.flora img').length}));
+      await page.locator('.hero .title a[href="#dua"]').click();
+      await page.waitForFunction(()=>location.hash==='#dua');
+      for(const section of await page.locator('main section, main footer').all()){
+        await section.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(100);
+      }
+      await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.complete).map(i=>i.decode().catch(()=>{})));});
+      const result=await page.evaluate(()=>({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,flora:document.querySelectorAll('.flora img').length,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src'))}));
       results.push({width,...result,errors});
       await page.screenshot({path:'qa-evidence/full-'+width+'.png',fullPage:true});
       await page.close();
@@ -20,5 +27,5 @@ const fs = require('node:fs');
     fs.writeFileSync('qa-evidence/results.json',JSON.stringify(results,null,2));
     await browser.close();
   }
-  if(results.some(r=>r.documentWidth>r.viewport+1||r.errors.length||!r.flora))process.exitCode=1;
+  if(results.some(r=>r.documentWidth>r.viewport+1||r.errors.length||r.broken.length||!r.flora))process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});
