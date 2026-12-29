@@ -204,3 +204,10 @@ Runtime audit (Chromium, deployed SHA f0ee059 verified via version.json): intern
 Refinement: petal pivots via transform-box:fill-box + origin 50% 88%, asymmetric amplitude (-1.9/+2.2deg), negative-delay desync cohorts (3n/4n/5n/7n with distinct durations) in anggrek/melati/ronce.
 Frame timing (390px headless): median 16.7ms, p95 50ms, max 66.7ms during opening — headless emulation, not a real device. Continuous opening GIF captured (14 frames).
 QA: overflow 0 at 320-1920, tests pass, reduced-motion rules retained in SVG + page.
+
+
+## BM17 acceptance status
+- BM11–16: 111 contour edits, jasmine animation budget 27/81, four canopy accents and mobile hero adjustment.
+- Botanical QA #1 passed at cf0f191 (run 52462255024).
+- 27c5a42 adds native lazy loading outside opening and async decoding; this does not pause already loaded SVG animations.
+- Final browser acceptance remains pending: contour/vein alignment, opening timing, full-page composition, equivalent frame timing, reduced motion, Safari and physical Android. Do not claim 95/100 or merge solely on structural QA.
