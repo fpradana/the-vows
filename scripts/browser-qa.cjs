@@ -32,8 +32,10 @@ const fs = require('node:fs');
     }));
     await motion.screenshot({path:'qa-evidence/motion-390.png'});
     fs.writeFileSync('qa-evidence/motion.json',JSON.stringify(timings,null,2));
+    console.log('MOTION_TIMINGS',JSON.stringify(timings));
     await motion.close();
   } finally {
+    console.log('VIEWPORT_RESULTS',JSON.stringify(results));
     fs.writeFileSync('qa-evidence/results.json',JSON.stringify(results,null,2));
     await browser.close();
   }
