@@ -197,3 +197,17 @@ Three hero prototypes rendered at 390/768/1440: A Grand Wedding Portal (full-ble
 Overhaul: hero portal gradient + heirloom plaque, botanical foreground depth, couple asymmetry, story chapter differentiation (oval/sheet/circle), album prints on ivory table with varied rotation, vows textile climax with larger words, closing album page, commercial stationery coherence, rotated guestbook notes, motion signatures for vows/RSVP.
 Responsive images: binary push still unavailable in this environment; CI-generation workflow patch remains the reliable route (generate 640w WebP in staging step, then enable srcset). Not silently abandoned; no broken srcset shipped.
 QA: overflow 0 at 320-1920 (Chromium emulation), tests + rendered QA pass. Independent score below 92 threshold — see report.
+
+## BM09-BM10 botanical motion mastercraft (branch `redesign/botanical-motion-mastercraft`)
+Owner rejected static photographic botanicals; SVG ornaments preserved, no raster replacements.
+Runtime audit (Chromium, deployed SHA f0ee059 verified via version.json): internal SVG animations running (anggrek 26, melati ~75, ronce 15, foliage 30 groups; fern unfurl). Finding: duration pattern repeated every 5 groups creating synchronized cohorts; amplitude symmetric/mechanical.
+Refinement: petal pivots via transform-box:fill-box + origin 50% 88%, asymmetric amplitude (-1.9/+2.2deg), negative-delay desync cohorts (3n/4n/5n/7n with distinct durations) in anggrek/melati/ronce.
+Frame timing (390px headless): median 16.7ms, p95 50ms, max 66.7ms during opening — headless emulation, not a real device. Continuous opening GIF captured (14 frames).
+QA: overflow 0 at 320-1920, tests pass, reduced-motion rules retained in SVG + page.
+
+
+## BM17 acceptance status
+- BM11–16: 111 contour edits, jasmine animation budget 27/81, four canopy accents and mobile hero adjustment.
+- Botanical QA #1 passed at cf0f191 (run 52462255024).
+- 27c5a42 adds native lazy loading outside opening and async decoding; this does not pause already loaded SVG animations.
+- Final browser acceptance remains pending: contour/vein alignment, opening timing, full-page composition, equivalent frame timing, reduced motion, Safari and physical Android. Do not claim 95/100 or merge solely on structural QA.

@@ -1,0 +1,30 @@
+name: Botanical QA
+on:
+  push:
+    branches: ['redesign/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/*.test.cjs
+      - run: node --check flora.js && node --check app.js
+      - name: Validate vector assets
+        run: |
+          python - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          for p in pathlib.Path('assets/flora').glob('*.svg'):
+              root = ET.parse(p).getroot()
+              assert root.tag == '{http://www.w3.org/2000/svg}svg', p
+              assert root.get('viewBox'), p
+              ids = [e.get('id') for e in root.iter() if e.get('id')]
+              assert len(ids) == len(set(ids)), p
+              print('PASS', p)
+          PY

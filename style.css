@@ -1552,3 +1552,15 @@ main>footer .closing-names{letter-spacing:.01em}
  body.returning .hero.seen .f{animation-delay:.2s;animation-duration:.8s}
  @keyframes botanical-arrival{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
 }
+
+/* BM16 — botanical portal framing; accent rules isolated from primary specimens. */
+.hero .f.canopy-accent{filter:saturate(.88);z-index:1;opacity:.85}
+.hero .f-melati.canopy-accent{left:-9%!important;right:auto!important;top:-5%!important;width:min(24%,160px)!important}
+.hero .f-anggrek.canopy-accent{left:auto!important;right:-5%!important;top:-3%!important;width:min(25%,170px)!important;max-width:none}
+.hero .flora{z-index:3}
+.hero .title{z-index:4}
+.hero .title a,.hero .title button{border:1px solid #c6a86a;box-shadow:inset 0 0 0 3px #702c38,inset 0 0 0 4px #c6a86a66}
+@media(max-width:759px){.hero .bg{height:56svh}.hero .title{margin-top:-2.6rem}.hero .f.canopy-accent{opacity:.7}}
+
+/* BM17 performance: avoid animated full-image filter surfaces on compact screens. */
+@media(max-width:759px){.hero .f,.hero .f.canopy-accent{filter:none}}
